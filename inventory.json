@@ -1,0 +1,9 @@
+{
+  "machines": {
+    "nixosvm": {
+      "deploy": {
+        "targetHost": "root@nixosvm.lan"
+      }
+    }
+  }
+}
