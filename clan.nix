@@ -5,7 +5,10 @@
 
   inventory.machines = {
     # Define machines here.
-    # test-machine = { };
+    nixosvm = {
+      deploy.targetHost = "root@nixosvm.lan";
+      tags = [ "virtual" ];
+    };
   };
 
   inventory.instances = {
