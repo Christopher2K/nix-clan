@@ -13,6 +13,13 @@
 
   inventory.instances = {
 
+    internet = {
+      roles.default.machines."lab-2" = {
+        settings.host = "192.168.1.13";
+        settings.user = "root";
+      };
+    };
+
     # Docs: https://clan.lol/docs/services/official/sshd
     # SSH service for secure remote access to machines.
     # Generates persistent host keys and configures authorized keys.
@@ -30,9 +37,7 @@
     # Docs: https://clan.lol/docs/unstable/services/official/users
     # Root password management for all machines.
     user-root = {
-      module = {
-        name = "users";
-      };
+      module.name = "users";
       roles.default.tags.all = { };
       roles.default.settings = {
         user = "root";
@@ -40,12 +45,15 @@
       };
     };
 
-    # Docs: https://clan.lol/docs/unstable/services/official/p2p-ssh-iroh
-    # Status experimental
-    # Firewall-traversing SSH access via encrypted QUIC streams
-    # p2p-ssh-iroh = {
-    #   roles.server.tags = [ "nixos" ];
-    # };
+    user-christopher = {
+      module.name = "users";
+      roles.default.machines."lab-2" = { };
+      roles.default.tags = [ "all" ];
+      roles.default.settings = {
+        user = "christopher";
+        groups = [ "wheel" ];
+      };
+    };
   };
 
   # Additional NixOS configuration can be added here.
