@@ -4,6 +4,9 @@
       "deploy": {
         "targetHost": "root@nixosvm.lan"
       }
+    },
+    "lab-2": {
+      "installedAt": 1798437383
     }
   }
 }
