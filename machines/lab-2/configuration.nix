@@ -4,6 +4,7 @@
   imports = [
     # Include the results of the hardware scan.
     ./hardware-configuration.nix
+    ./disko.nix
   ];
 
   # Use the GRUB 2 boot loader.
@@ -13,7 +14,15 @@
 
   services.openssh = {
     enable = true;
+    settings = {
+      # Required by `clan machines install` (kexec phase): the current
+      # system has no authorized key for root, so log in by password.
+      PasswordAuthentication = true;
+      PermitRootLogin = "yes";
+    };
   };
+
+  users.users.root.initialPassword = "lab-2-install";
 
   nix.settings.experimental-features = [
     "nix-command"
