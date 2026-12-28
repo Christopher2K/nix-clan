@@ -8,8 +8,8 @@
   ];
 
   # Use the GRUB 2 boot loader.
+  # GRUB device is set by disko.nix via the EF02 partition.
   boot.loader.grub.enable = true;
-  boot.loader.grub.device = "/dev/nvme0n1";
   boot.loader.grub.useOSProber = true;
 
   services.openssh = {
