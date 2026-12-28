@@ -458,6 +458,7 @@
         "fpu_exception": false,
         "cpuid_level": 22,
         "write_protect": false,
+        "tlb_size": 32417,
         "clflush_size": 64,
         "cache_alignment": 64,
         "address_sizes": {
@@ -2747,7 +2748,7 @@
           287762808898,
           292057776195,
           408021893188,
-          141733920863
+          158913790047
         ]
       },
       {
