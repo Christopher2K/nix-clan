@@ -11,7 +11,7 @@
 
     lab-2 = {
       tags = [ "server" "storage" ];
-    }
+    };
   };
 
   inventory.instances = {
