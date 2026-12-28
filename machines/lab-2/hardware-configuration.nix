@@ -23,7 +23,10 @@
   boot.kernelModules = [ "kvm-intel" ];
   boot.extraModulePackages = [ ];
 
-  fileSystems."/" = {
+  # Root filesystem is defined by disko.nix (by-partlabel).
+  # This definition is kept only as a fallback for nixos-rebuild
+  # against the current (pre-disko) install.
+  fileSystems."/" = lib.mkDefault {
     device = "/dev/disk/by-uuid/35af1e72-6f7d-4e7a-a3af-cd9565d2ddde";
     fsType = "ext4";
   };

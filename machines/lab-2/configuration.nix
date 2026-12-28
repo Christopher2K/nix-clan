@@ -17,8 +17,9 @@
     settings = {
       # Required by `clan machines install` (kexec phase): the current
       # system has no authorized key for root, so log in by password.
-      PasswordAuthentication = true;
-      PermitRootLogin = "yes";
+      # Overrides clan's sshd service (PasswordAuthentication = false).
+      PasswordAuthentication = lib.mkForce true;
+      PermitRootLogin = lib.mkForce "yes";
     };
   };
 
