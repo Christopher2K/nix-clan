@@ -4,6 +4,11 @@
       "deploy": {
         "targetHost": "root@nixosvm.lan"
       }
+    },
+    "lab-2": {
+      "deploy": {
+        "targetHost": "christopher@lab-2.lan"
+      }
     }
   }
 }
