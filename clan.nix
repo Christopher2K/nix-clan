@@ -10,7 +10,7 @@
     };
 
     lab-2 = {
-      tags = [ "storage" ];
+      tags = [ "server" "storage" ];
     }
   };
 
