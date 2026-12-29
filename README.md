@@ -5,4 +5,5 @@ This repository is the nix configuration for my whole homelab / infra.
 ## Documentation
 
 - [ZFS storage and dataset management](docs/zfs.md)
+- [Native NixOS containers](docs/containers.md)
 - [Nextcloud](docs/nextcloud.md)

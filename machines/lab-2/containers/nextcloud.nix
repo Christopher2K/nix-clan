@@ -1,88 +1,37 @@
-{ config, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 let
+  containerLib = import ../../../modules/containers.nix { inherit lib; };
   nextcloudUid = 10001;
   nextcloudGid = 10001;
   postgresUid = 71;
   postgresGid = 71;
   hostName = "cloud.coollab.dev";
 in
-{
-  users = {
-    groups = {
-      nextcloud.gid = nextcloudGid;
-      postgres.gid = postgresGid;
-    };
-
-    users = {
-      nextcloud = {
-        uid = nextcloudUid;
-        group = "nextcloud";
-        isSystemUser = true;
-        home = "/var/lib/nextcloud";
-        createHome = false;
-      };
-      postgres = {
-        uid = postgresUid;
-        group = "postgres";
-        isSystemUser = true;
-        home = "/var/lib/postgresql";
-        createHome = false;
-      };
-    };
-  };
-
-  systemd = {
-    tmpfiles.rules = [
-      "d /storage/containers 0750 root root -"
-      "d /storage/containers/nextcloud 0750 root root -"
-      "d /storage/containers/nextcloud/home 0750 ${toString nextcloudUid} ${toString nextcloudGid} -"
-      "d /storage/containers/nextcloud/postgresql 0700 ${toString postgresUid} ${toString postgresGid} -"
-    ];
-
-    services."container@nextcloud" = {
-      after = [ "storage-containers.mount" ];
-      requires = [ "storage-containers.mount" ];
-    };
-  };
-
-  clan.core.vars.generators = {
-    nextcloud-admin = {
-      files.admin-password = {
-        secret = true;
-        mode = "0400";
-      };
-
-      runtimeInputs = [ pkgs.openssl ];
-      script = "openssl rand -hex 32 > \"$out/admin-password\"";
-    };
-
-    cloudflared-nextcloud = {
-      files.cloudflared-token = {
-        secret = true;
-        mode = "0400";
-      };
-
-      prompts.cloudflared-token = {
-        description = "Cloudflare dashboard connector token";
-        type = "hidden";
-        persist = true;
-      };
-
-      runtimeInputs = [ pkgs.coreutils ];
-
-      script = ''
-        cat "$prompts/cloudflared-token" > "$out/cloudflared-token"
-      '';
-    };
-  };
-
-  containers.nextcloud = {
-    autoStart = true;
-    privateNetwork = true;
-    privateUsers = "no";
-    hostBridge = "br0";
+lib.mkMerge [
+  (containerLib.mkBridgeContainer {
+    name = "nextcloud";
     localAddress = "192.168.1.110/24";
+    stateVersion = config.system.stateVersion;
+
+    storage.directories = [
+      {
+        path = "home";
+        uid = nextcloudUid;
+        gid = nextcloudGid;
+      }
+      {
+        path = "postgresql";
+        uid = postgresUid;
+        gid = postgresGid;
+        mode = "0700";
+      }
+    ];
 
     bindMounts = {
       "/var/lib/nextcloud" = {
@@ -103,21 +52,8 @@ in
       };
     };
 
-    config = { ... }: {
-      networking = {
-        hostName = "nextcloud";
-        useDHCP = false;
-        useHostResolvConf = false;
-        defaultGateway = {
-          address = "192.168.1.1";
-          interface = "eth0";
-        };
-        nameservers = [ "192.168.1.1" ];
-        firewall = {
-          enable = true;
-          interfaces.eth0.allowedTCPPorts = [ 80 ];
-        };
-      };
+    config = {
+      networking.firewall.interfaces.eth0.allowedTCPPorts = [ 80 ];
 
       users = {
         groups = {
@@ -137,8 +73,6 @@ in
       };
 
       services = {
-        resolved.enable = true;
-
         nextcloud = {
           enable = true;
           package = pkgs.nextcloud35;
@@ -174,7 +108,6 @@ in
             port = 80;
           }
         ];
-
       };
 
       systemd.services.cloudflared-tunnel-coollab-nextcloud = {
@@ -193,8 +126,63 @@ in
           RestartSec = "5s";
         };
       };
-
-      system.stateVersion = "26.05";
     };
-  };
-}
+  })
+
+  {
+    users = {
+      groups = {
+        nextcloud.gid = nextcloudGid;
+        postgres.gid = postgresGid;
+      };
+
+      users = {
+        nextcloud = {
+          uid = nextcloudUid;
+          group = "nextcloud";
+          isSystemUser = true;
+          home = "/var/lib/nextcloud";
+          createHome = false;
+        };
+        postgres = {
+          uid = postgresUid;
+          group = "postgres";
+          isSystemUser = true;
+          home = "/var/lib/postgresql";
+          createHome = false;
+        };
+      };
+    };
+
+    clan.core.vars.generators = {
+      nextcloud-admin = {
+        files.admin-password = {
+          secret = true;
+          mode = "0400";
+        };
+
+        runtimeInputs = [ pkgs.openssl ];
+        script = "openssl rand -hex 32 > \"$out/admin-password\"";
+      };
+
+      cloudflared-nextcloud = {
+        files.cloudflared-token = {
+          secret = true;
+          mode = "0400";
+        };
+
+        prompts.cloudflared-token = {
+          description = "Cloudflare dashboard connector token";
+          type = "hidden";
+          persist = true;
+        };
+
+        runtimeInputs = [ pkgs.coreutils ];
+
+        script = ''
+          cat "$prompts/cloudflared-token" > "$out/cloudflared-token"
+        '';
+      };
+    };
+  }
+]
