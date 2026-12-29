@@ -1,0 +1,29 @@
+{
+  boot = {
+    supportedFilesystems = [ "zfs" ];
+    zfs = {
+      extraPools = [ "storage" ];
+      forceImportRoot = false;
+    };
+  };
+
+  networking.hostId = "69127cd3";
+
+  services = {
+    smartd = {
+      enable = true;
+      autodetect = false;
+      devices = [
+        { device = "/dev/disk/by-id/wwn-0x5000cca2b0c1e921"; }
+        { device = "/dev/disk/by-id/wwn-0x5000cca2b0c1f625"; }
+        { device = "/dev/disk/by-id/wwn-0x5000cca284d64c26"; }
+        { device = "/dev/disk/by-id/wwn-0x5000cca284d63cb4"; }
+      ];
+    };
+
+    zfs.autoScrub = {
+      enable = true;
+      interval = "monthly";
+    };
+  };
+}

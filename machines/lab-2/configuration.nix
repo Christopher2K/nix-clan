@@ -1,6 +1,8 @@
 {
   imports = [
     ./containers/hello.nix
+    ./disko-data.nix
+    ./zfs.nix
   ];
 
   networking = {
