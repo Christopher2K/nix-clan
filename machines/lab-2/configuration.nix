@@ -1,6 +1,7 @@
 {
   imports = [
     ./containers/hello.nix
+    ./containers/nextcloud.nix
     ./disko-data.nix
     ./zfs.nix
   ];
