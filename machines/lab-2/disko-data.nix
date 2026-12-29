@@ -48,6 +48,7 @@ in
       };
 
       options.ashift = "12";
+
       rootFsOptions = {
         atime = "off";
         canmount = "off";
@@ -57,10 +58,24 @@ in
       };
 
       datasets = {
-        data = {
+        documents = {
           type = "zfs_fs";
-          mountpoint = "/storage/data";
+          mountpoint = "/storage/documents";
           options."com.sun:auto-snapshot" = "true";
+        };
+
+        books = {
+          type = "zfs_fs";
+          mountpoint = "/storage/books";
+          options."com.sun:auto-snapshot" = "true";
+        };
+
+        media = {
+          type = "zfs_fs";
+          mountpoint = "/storage/media";
+          options = {
+            "com.sun:auto-snapshot" = "false";
+          };
         };
 
         incus = {
