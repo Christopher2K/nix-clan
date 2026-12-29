@@ -4,13 +4,11 @@
   meta.domain = "coollab.dev";
 
   inventory.machines = {
-    nixosvm = {
-      deploy.targetHost = "root@nixosvm.lan";
-      tags = [ "virtual" ];
-    };
-
     lab-2 = {
-      tags = [ "server" "storage" ];
+      tags = [
+        "server"
+        "storage"
+      ];
     };
   };
 
