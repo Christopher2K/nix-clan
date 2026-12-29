@@ -78,6 +78,12 @@ in
           };
         };
 
+        containers = {
+          type = "zfs_fs";
+          mountpoint = "/storage/containers";
+          options."com.sun:auto-snapshot" = "true";
+        };
+
         incus = {
           type = "zfs_fs";
           options = {

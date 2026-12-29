@@ -24,6 +24,7 @@ Datasets are declared in `machines/lab-2/disko-data.nix`:
 | `storage/documents` | `/storage/documents` | Enabled |
 | `storage/books` | `/storage/books` | Enabled |
 | `storage/media` | `/storage/media` | Disabled |
+| `storage/containers` | `/storage/containers` | Enabled |
 | `storage/incus` | None | Managed by Incus |
 
 Datasets share the pool's free space dynamically. They have no individual
