@@ -1,7 +1,7 @@
 {
   inputs.clan-core.url = "https://git.clan.lol/clan/clan-core/archive/26.05.tar.gz";
   inputs.nixpkgs.follows = "clan-core/nixpkgs";
-  inputs.nixpkgs-immich.url = "github:NixOS/nixpkgs/nixos-26.11";
+  inputs.nixpkgs-immich.url = "github:NixOS/nixpkgs/nixos-unstable";
 
   outputs =
     {
