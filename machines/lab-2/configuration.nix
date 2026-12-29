@@ -4,6 +4,7 @@
     ./containers/immich.nix
     ./containers/nextcloud.nix
     ./disko-data.nix
+    ./incus.nix
     ./zfs.nix
   ];
 
