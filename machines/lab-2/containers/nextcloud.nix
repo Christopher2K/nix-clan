@@ -41,14 +41,8 @@ in
     ];
 
     services."container@nextcloud" = {
-      after = [
-        "storage-documents.mount"
-        "storage-containers.mount"
-      ];
-      requires = [
-        "storage-documents.mount"
-        "storage-containers.mount"
-      ];
+      after = [ "storage-containers.mount" ];
+      requires = [ "storage-containers.mount" ];
     };
   };
 
@@ -98,10 +92,6 @@ in
       "/var/lib/postgresql" = {
         hostPath = "/storage/containers/nextcloud/postgresql";
         isReadOnly = false;
-      };
-      "/srv/documents" = {
-        hostPath = "/storage/documents";
-        isReadOnly = true;
       };
       "/run/secrets/nextcloud-admin-password" = {
         hostPath = config.clan.core.vars.generators.nextcloud-admin.files.admin-password.path;

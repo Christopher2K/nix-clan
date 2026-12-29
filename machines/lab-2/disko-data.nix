@@ -58,12 +58,6 @@ in
       };
 
       datasets = {
-        documents = {
-          type = "zfs_fs";
-          mountpoint = "/storage/documents";
-          options."com.sun:auto-snapshot" = "true";
-        };
-
         books = {
           type = "zfs_fs";
           mountpoint = "/storage/books";

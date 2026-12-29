@@ -21,7 +21,6 @@ Datasets are declared in `machines/lab-2/disko-data.nix`:
 
 | Dataset | Mountpoint | Automatic snapshots |
 | --- | --- | --- |
-| `storage/documents` | `/storage/documents` | Enabled |
 | `storage/books` | `/storage/books` | Enabled |
 | `storage/media` | `/storage/media` | Disabled |
 | `storage/containers` | `/storage/containers` | Enabled |
@@ -90,11 +89,11 @@ avoid including the NVMe system disk.
 To create a child dataset:
 
 ```bash
-sudo zfs create storage/documents/archive
+sudo zfs create storage/books/archive
 ```
 
 Without an explicit mountpoint, the child inherits its parent's mountpoint and
-appears at `/storage/documents/archive`. Declare it in Disko as well if NixOS
+appears at `/storage/books/archive`. Declare it in Disko as well if NixOS
 should manage its mount and properties.
 
 ## Change a mountpoint
@@ -146,7 +145,7 @@ sudo zfs set quota=2T storage/media
 Reserve space for a dataset and its children:
 
 ```bash
-sudo zfs set reservation=500G storage/documents
+sudo zfs set reservation=500G storage/books
 ```
 
 Remove either limit by setting it to `none`. Record persistent quota and
@@ -157,7 +156,7 @@ reservation settings in the dataset's Disko `options` as well.
 Create a manual snapshot before a risky change:
 
 ```bash
-sudo zfs snapshot storage/documents@before-change
+sudo zfs snapshot storage/books@before-change
 ```
 
 Run a scrub and inspect its progress:
