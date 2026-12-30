@@ -2,7 +2,6 @@ let
   network = import ./modules/network.nix;
 in
 {
-  # Ensure this is unique among all clans you want to use.
   meta.name = "coollab";
   meta.domain = "coollab.dev";
 
