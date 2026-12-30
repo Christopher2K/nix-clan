@@ -1,7 +1,7 @@
 # Executor on `lab-2`
 
 Executor 2.0.0-beta.79 runs in the native NixOS container named `executor` at
-`192.168.1.115/24`. The outer container uses Podman to run the pinned official
+`192.168.1.107/24`. The outer container uses Podman to run the pinned official
 `ghcr.io/usefulsoftwareco/executor-selfhost` OCI image. Executor includes its
 embedded PGlite database, application runtime, API, dashboard, and MCP server.
 

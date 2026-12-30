@@ -256,7 +256,7 @@ The Nextcloud container combines:
 - Nextcloud 35 with PostgreSQL and Redis.
 - Persistent state under `/storage/containers/nextcloud`.
 - A separate admin-password generator and Cloudflare-token generator.
-- Nginx listeners on loopback and `192.168.1.110`.
+- Nginx listeners on loopback and `192.168.1.102`.
 - A Cloudflare Tunnel using a dashboard connector token.
 - Fixed Nextcloud UID/GID `10001` and NixOS PostgreSQL UID/GID `71`.
 
@@ -316,7 +316,7 @@ sudo nixos-container run nextcloud -- journalctl -u nginx.service -n 100 --no-pa
 Test an HTTP virtual host from the host:
 
 ```bash
-curl -I -H 'Host: cloud.coollab.dev' http://192.168.1.110/
+curl -I -H 'Host: cloud.coollab.dev' http://192.168.1.102/
 ```
 
 Removing a container declaration does not destroy its persistent directories,

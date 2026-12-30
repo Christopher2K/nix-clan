@@ -31,42 +31,42 @@ in
     };
 
     nextcloud = {
-      address = "192.168.1.110";
+      address = "192.168.1.102";
       host = "lab-2";
       machineHostName = "nextcloud";
       hostName = "cloud.coollab.dev";
     };
 
     immich = {
-      address = "192.168.1.111";
+      address = "192.168.1.103";
       host = "lab-2";
       machineHostName = "immich";
       hostName = "photos.coollab.dev";
     };
 
     smtp-relay = {
-      address = "192.168.1.112";
+      address = "192.168.1.104";
       host = "lab-2";
       machineHostName = "smtp-relay";
       hostName = "smtp.coollab.dev";
     };
 
     vaultwarden = {
-      address = "192.168.1.113";
+      address = "192.168.1.105";
       host = "lab-2";
       machineHostName = "vaultwarden";
       hostName = "vaultwarden.toyger-bass.ts.net";
     };
 
     doop = {
-      address = "192.168.1.114";
+      address = "192.168.1.106";
       host = "lab-2";
       machineHostName = "doop";
       hostName = "doop.coollab.dev";
     };
 
     executor = {
-      address = "192.168.1.115";
+      address = "192.168.1.107";
       host = "lab-2";
       machineHostName = "executor";
       hostName = "executor.coollab.dev";

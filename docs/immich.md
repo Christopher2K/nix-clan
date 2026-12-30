@@ -1,7 +1,7 @@
 # Immich on `lab-2`
 
 Immich runs in the native NixOS container named `immich` at
-`192.168.1.111/24`. Cloudflare Tunnel publishes it as
+`192.168.1.103/24`. Cloudflare Tunnel publishes it as
 `https://photos.coollab.dev`; no router forwarding or public origin ports are
 used.
 
@@ -54,7 +54,7 @@ from working correctly.
 
 ### 1. Confirm the network and storage
 
-Confirm that `192.168.1.111` is unused and outside DHCP allocations. Ensure the
+Confirm that `192.168.1.103` is unused and outside DHCP allocations. Ensure the
 shared dataset exists before deployment:
 
 ```bash
@@ -97,7 +97,7 @@ starts the container only after the shared storage mount is available.
 
 ## Initial account setup
 
-Open `http://192.168.1.111:2283` before adding the Cloudflare public hostname.
+Open `http://192.168.1.103:2283` before adding the Cloudflare public hostname.
 Create the initial administrator, create a separate everyday user, and enable
 2FA. Set Immich's external domain to `https://photos.coollab.dev` in the
 administration settings, then enable the Cloudflare public hostname.
@@ -142,7 +142,7 @@ On Free and Pro plans, requests over 100 MB can fail. Immich does not reliably
 split each asset into smaller upload requests, so changing the origin's upload
 settings does not remove this Cloudflare limit.
 
-Use `http://192.168.1.111:2283` for large uploads on the home network. Immich's
+Use `http://192.168.1.103:2283` for large uploads on the home network. Immich's
 mobile apps support automatic URL switching between a local-network URL and the
 public URL. A VPN is another option for remote large-file uploads without
 Cloudflare's HTTP proxy limit.
@@ -171,5 +171,5 @@ clan vars generate lab-2 --generator cloudflared-immich --regenerate
 
 Remove or disable the Cloudflare public hostname route, or stop
 `cloudflared-tunnel-coollab-immich.service` in the container. Direct LAN access
-remains available at `http://192.168.1.111:2283`. Disabling public access does
+remains available at `http://192.168.1.103:2283`. Disabling public access does
 not delete media, database state, secrets, or datasets.

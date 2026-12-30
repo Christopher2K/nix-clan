@@ -1,12 +1,12 @@
 # Nextcloud on `lab-2`
 
 Nextcloud runs in the native NixOS container named `nextcloud` at
-`192.168.1.110/24`. Cloudflare Tunnel publishes it as
+`192.168.1.102/24`. Cloudflare Tunnel publishes it as
 `https://cloud.coollab.dev`; no router forwarding or public origin ports are
 used.
 
 The container runs Nextcloud 35, PostgreSQL, Redis, Nginx, and `cloudflared`.
-Nginx listens on loopback for the tunnel and on `192.168.1.110:80` for LAN-only
+Nginx listens on loopback for the tunnel and on `192.168.1.102:80` for LAN-only
 testing. Cloudflare terminates public HTTPS and forwards requests through its
 encrypted tunnel to the local HTTP service; no router forwarding is used.
 

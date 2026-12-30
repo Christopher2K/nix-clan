@@ -1,7 +1,7 @@
 # Vaultwarden on `lab-2`
 
 Vaultwarden runs in the native NixOS container named `vaultwarden` at
-`192.168.1.113/24`. Tailscale Serve provides tailnet-only HTTPS access at
+`192.168.1.105/24`. Tailscale Serve provides tailnet-only HTTPS access at
 `https://vaultwarden.toyger-bass.ts.net` and proxies to Vaultwarden on
 `127.0.0.1:8222`. No application port is exposed to the LAN or public internet.
 
@@ -15,7 +15,7 @@ Vaultwarden submits mail directly to the existing homelab relay:
 
 | Setting | Value |
 | --- | --- |
-| SMTP host | `192.168.1.112` |
+| SMTP host | `192.168.1.104` |
 | SMTP port | `25` |
 | LAN encryption and authentication | Disabled |
 | From address | `hey@notifications.coollab.dev` |
@@ -66,7 +66,7 @@ var, deploying, and restarting Vaultwarden.
 
 ## Deploy
 
-Confirm that `192.168.1.113` is unused and outside DHCP allocations, then run:
+Confirm that `192.168.1.105` is unused and outside DHCP allocations, then run:
 
 ```bash
 nix flake check path:. --no-build
@@ -112,7 +112,7 @@ curl -I https://vaultwarden.toyger-bass.ts.net/
 ```
 
 Check the loopback-only HTTP listener and SMTP relay connectivity from inside
-the container. The application should not respond on `192.168.1.113:8222`.
+the container. The application should not respond on `192.168.1.105:8222`.
 
 Run an application backup manually:
 

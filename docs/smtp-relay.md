@@ -1,7 +1,7 @@
 # SMTP relay on `lab-2`
 
 The native NixOS container named `smtp-relay` provides outbound-only SMTP for LAN
-applications at `192.168.1.112:25`. Postfix accepts messages from trusted LAN
+applications at `192.168.1.104:25`. Postfix accepts messages from trusted LAN
 clients, queues them locally, and relays them through SMTP2GO using authenticated
 and certificate-verified TLS on `mail.smtp2go.com:587`.
 
@@ -44,7 +44,7 @@ loopback. Port 25 is intentionally unauthenticated and unencrypted between
 approved LAN applications and the container; the upstream SMTP2GO connection
 always uses authentication and verified TLS.
 
-Before deployment, confirm that `192.168.1.112` is unused and outside the DHCP
+Before deployment, confirm that `192.168.1.104` is unused and outside the DHCP
 allocation range. To reduce access further, replace `192.168.1.0/24` in
 `machines/lab-2/containers/smtp-relay.nix` with individual application addresses
 using `/32` suffixes. Do not remove the loopback entries.
@@ -107,7 +107,7 @@ Use these settings in each approved LAN application:
 
 | Setting | Value |
 | --- | --- |
-| SMTP host | `192.168.1.112` |
+| SMTP host | `192.168.1.104` |
 | SMTP port | `25` |
 | Encryption | None for the LAN hop |
 | Authentication | None for the LAN hop |
@@ -122,7 +122,7 @@ credentials belong only to the relay container.
 Mailpit provides a basic-authenticated dashboard at:
 
 ```text
-http://192.168.1.112:8025
+http://192.168.1.104:8025
 ```
 
 Postfix BCCs every newly submitted message to `archive@mailpit.local`. A dedicated
@@ -179,7 +179,7 @@ Send a test from an approved LAN client. With `swaks` available, run:
 
 ```bash
 swaks \
-  --server 192.168.1.112 \
+  --server 192.168.1.104 \
   --port 25 \
   --from hey@notifications.coollab.dev \
   --to recipient@example.com \

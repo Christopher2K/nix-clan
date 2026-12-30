@@ -25,7 +25,9 @@ Addresses in the inventory do not include a CIDR suffix. Append
 
 Keep existing addresses stable unless a deliberate renumbering is planned. Use
 `192.168.1.100` through `192.168.1.199` for static service containers and VMs.
-Host and infrastructure addresses remain outside that range.
+HAOS remains at `.100` and OmniRoute at `.101`; allocate subsequent services
+consecutively from `.102`. Host and infrastructure addresses remain outside
+that range.
 
 Before assigning an address:
 

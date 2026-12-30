@@ -1,7 +1,7 @@
 # Doop on `lab-2`
 
 Doop 0.21.0 runs in the native NixOS container named `doop` at
-`192.168.1.114/24`. The package is built from the pinned upstream release in
+`192.168.1.106/24`. The package is built from the pinned upstream release in
 `packages/doop.nix`; it includes the web app, API, WebSocket server, MCP server,
 PostgreSQL, and Chromium rendering support.
 
@@ -12,7 +12,7 @@ The dashboard-managed tunnel's origin is `http://localhost:4400`.
 
 ## Accounts and agents
 
-Email/password signup uses the existing SMTP relay at `192.168.1.112:25`.
+Email/password signup uses the existing SMTP relay at `192.168.1.104:25`.
 New accounts must verify their email address. The service is publicly reachable
 through Cloudflare; use Cloudflare Access or Doop's `SIGNUP_EMAIL_DOMAINS`
 setting if registration should be restricted.
@@ -69,7 +69,7 @@ credentials unreadable and requires users to reconnect them.
 
 ## Deploy
 
-Confirm that `192.168.1.114` is unused and outside DHCP allocations, then run:
+Confirm that `192.168.1.106` is unused and outside DHCP allocations, then run:
 
 ```bash
 nix flake check path:. --no-build
