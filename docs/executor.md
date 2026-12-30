@@ -19,22 +19,22 @@ The shared `storage/containers` ZFS dataset holds all application state:
 | `/storage/containers/executor/data` | `/var/lib/executor` → OCI `/app/data` | PGlite database, app source and builds, generated authentication and encryption keys, repositories, and runtime data |
 
 The beta.79 image runs as root. Only one Executor process may use the data
-directory at a time. The source Proxmox LXC stays stopped after cutover to avoid
-split-brain writes.
+directory at a time.
 
-PGlite must be stopped before copying its data directory for a consistent
-backup. Keep the previous image and an encrypted off-host copy of the entire
-data directory for rollback. ZFS snapshots are not an independent backup.
+Stop Executor before copying its data directory for a consistent PGlite backup.
+Keep the current image and an encrypted off-host copy of the entire data
+directory for rollback. ZFS snapshots are not an independent backup.
 
 ## Cloudflare token
 
-The migrated instance reuses the source connector token. For a fresh deployment,
-create the public hostname in Cloudflare, set its origin to
-`http://127.0.0.1:4400`, and store the dashboard connector token with:
+To replace the connector token, create a token in Cloudflare and store it with:
 
 ```bash
-clan vars generate lab-2 --generator cloudflared-executor --flake path:.
+clan vars set lab-2 cloudflared-executor/cloudflared-token --flake path:.
+clan machines update lab-2 --flake path:. --target-host root@192.168.1.13
 ```
+
+The dashboard-managed origin must remain `http://127.0.0.1:4400`.
 
 ## Deploy
 

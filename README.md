@@ -8,6 +8,7 @@ This repository is the nix configuration for my whole homelab / infra.
 - [Native NixOS containers](docs/containers.md)
 - [Doop](docs/doop.md)
 - [Executor](docs/executor.md)
+- [Home Assistant](docs/homeassistant.md)
 - [Immich](docs/immich.md)
 - [Nextcloud](docs/nextcloud.md)
 - [OmniRoute](docs/omniroute.md)

@@ -87,8 +87,6 @@ Create the public hostname in Cloudflare and set its origin to
 clan vars generate lab-2 --generator cloudflared-doop --flake path:.
 ```
 
-The existing restored instance uses the same connector token as the previous
-Proxmox deployment, preserving `doop.coollab.dev` without DNS changes.
 
 ## Operations
 

@@ -2,15 +2,12 @@
 
 OmniRoute 3.8.55 runs in the native NixOS container named `omniroute` at
 `192.168.1.101/24`. The outer container uses Podman to run the pinned official
-`cheaperinference/omniroute` OCI image. Keeping the previous Proxmox container's
-IP address means the existing Cloudflare Tunnel origin and LAN clients need no
-changes.
+`cheaperinference/omniroute` OCI image.
 
 Cloudflare Tunnel provides HTTPS access at `https://omniroute.coollab.dev`.
 The tunnel's dashboard-managed origin is `http://192.168.1.101:20128`.
 OmniRoute also accepts direct LAN connections on that address. Keep dashboard
-login and API-key enforcement enabled as they were on the source installation;
-the restored database and `.env` preserve those settings.
+login and API-key enforcement enabled.
 
 ## Persistent storage
 
@@ -20,9 +17,8 @@ The shared `storage/containers` ZFS dataset holds all application state:
 | --- | --- | --- |
 | `/storage/containers/omniroute/data` | `/var/lib/omniroute` → OCI `/app/data` | SQLite database, encrypted provider credentials, `.env`, OAuth state, call logs, and application backups |
 
-The official image runs as UID/GID `1000`. Do not run a second OmniRoute process
-against the same SQLite files. The source Proxmox LXC stays stopped after the
-cutover to prevent split-brain writes and an IP-address conflict.
+The official image runs as UID/GID `1000`. Only one OmniRoute process may use
+these SQLite files at a time.
 
 Back up the entire data directory to an encrypted off-host destination. For a
 consistent SQLite snapshot, use OmniRoute's snapshot tooling or SQLite's online
@@ -31,18 +27,18 @@ running. ZFS snapshots are not an independent backup.
 
 ## Cloudflare token
 
-The migrated instance reuses the source connector token. For a fresh deployment,
-create the public hostname in Cloudflare, set its origin to
-`http://192.168.1.101:20128`, and store the dashboard connector token with:
+To replace the connector token, create a token in Cloudflare and store it with:
 
 ```bash
-clan vars generate lab-2 --generator cloudflared-omniroute --flake path:.
+clan vars set lab-2 cloudflared-omniroute/cloudflared-token --flake path:.
+clan machines update lab-2 --flake path:. --target-host root@192.168.1.13
 ```
+
+The dashboard-managed origin must remain `http://192.168.1.101:20128`.
 
 ## Deploy
 
-Ensure the old Proxmox LXC is stopped before starting the new container because
-both use `192.168.1.101`. Then run:
+Confirm that `192.168.1.101` is unused, then run:
 
 ```bash
 nix flake check path:. --no-build
@@ -83,8 +79,8 @@ sudo nixos-container run omniroute -- journalctl \
 ## Upgrade OmniRoute
 
 Review the upstream release notes and back up `/var/lib/omniroute` before
-upgrading. In particular, later releases can change API-key rules, providers,
-and migrations independently of this infrastructure change.
+upgrading. Later releases can change API-key rules, providers, and stored data
+formats.
 
 Update the immutable image tag in `machines/lab-2/containers/omniroute.nix` and
 the version at the top of this document, then validate and deploy:
