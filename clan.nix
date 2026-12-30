@@ -21,6 +21,11 @@ in
         settings.host = network.hosts.lab-1.address;
         settings.user = "root";
       };
+
+      roles.default.machines."lab-2" = {
+        settings.host = network.hosts.lab-2.address;
+        settings.user = "root";
+      };
     };
 
     sshd = {
@@ -39,15 +44,15 @@ in
 
     user-christopher = {
       module.name = "users";
-      roles.default.machines."lab-1" = { };
-      roles.default.tags = [ "all" ];
-      roles.default.settings = {
-        user = "christopher";
-        groups = [ "wheel" ];
+      roles.default = {
+        machines = {
+          "lab-1" = { };
+          "lab-2" = { };
+        };
+        tags = [ "all" ];
+        settings.user = "christopher";
+        settings.groups = [ "wheel" ];
       };
     };
-  };
-
-  machines = {
   };
 }

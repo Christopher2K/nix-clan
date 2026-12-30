@@ -13,6 +13,9 @@ in
     lab-1 = {
       address = "192.168.1.50";
     };
+    lab-2 = {
+      address = "192.168.1.51";
+    };
   };
 
   services = {
