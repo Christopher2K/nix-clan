@@ -40,6 +40,30 @@ let
           boot = [ { dev = "hd"; } ];
         };
         devices = {
+          # Cockpit's embedded console supports VNC, not SPICE.
+          graphics = {
+            type = "vnc";
+            autoport = true;
+            listen = {
+              type = "address";
+              address = "127.0.0.1";
+            };
+            image = null;
+            gl = null;
+          };
+          audio = null;
+          sound = null;
+          channel = [
+            {
+              type = "unix";
+              target = {
+                type = "virtio";
+                name = "org.qemu.guest_agent.0";
+              };
+            }
+          ];
+          redirdev = [ ];
+
           # Keep the NIC at the same PCI address used by Incus so HAOS retains enp5s0.
           interface.address = {
             type = "pci";

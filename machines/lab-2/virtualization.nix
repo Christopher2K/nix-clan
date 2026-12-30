@@ -1,7 +1,6 @@
 {
   inputs,
   lib,
-  pkgs,
   ...
 }:
 
@@ -11,16 +10,14 @@ in
 {
   imports = [
     nixvirt.nixosModules.default
-    ./vm/haos.nix
+    ../../modules/cockpit.nix
   ];
 
   networking.firewall.interfaces.br0.allowedTCPPorts = [ 9090 ];
 
   users.users.christopher.extraGroups = [ "libvirtd" ];
 
-  services.cockpit.enable = true;
-
-  environment.systemPackages = [ pkgs.cockpit-machines ];
+  services.cockpit.allowed-origins = [ "https://192.168.1.13:9090" ];
 
   systemd.tmpfiles.rules = [ "d /storage/libvirt 0755 root root - -" ];
 

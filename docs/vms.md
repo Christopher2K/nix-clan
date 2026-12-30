@@ -2,17 +2,20 @@
 
 This guide describes the libvirt/QEMU virtual-machine pattern used on `lab-2`.
 The working example is `machines/lab-2/vm/haos.nix`; host-level virtualization
-settings live in `machines/lab-2/libvirt.nix`.
+settings live in `machines/lab-2/virtualization.nix`.
 
-The configuration has two layers:
+The configuration has three layers:
 
-- `libvirt.nix` enables libvirt and NixVirt, configures Cockpit, and imports the
-  VM declarations.
+- `virtualization.nix` enables libvirt and NixVirt and supplies machine-specific
+  Cockpit settings.
+- `modules/cockpit.nix` provides reusable Cockpit and libvirt D-Bus integration.
 - `vm/<name>.nix` declares each domain, its virtual hardware, storage, and
   desired running state.
 
+`configuration.nix` imports `virtualization.nix` and each VM declaration.
+
 NixVirt is pinned to `v0.6.0` in `flake.nix`, with its `nixpkgs` input following
-the system's input. `libvirt.nix` imports its NixOS module. NixVirt reconciles
+the system's input. `virtualization.nix` imports its NixOS module. NixVirt reconciles
 these declarations with libvirt's `qemu:///system` connection. The domain
 definition is declarative; the guest disk, UEFI variable store, installed OS,
 and application data remain stateful.
@@ -70,7 +73,7 @@ in
 }
 ```
 
-Import it from `machines/lab-2/libvirt.nix`:
+Import it from `machines/lab-2/configuration.nix`:
 
 ```nix
 {
@@ -131,7 +134,7 @@ storage_vol = {
 Keep only one declaration of a given libvirt pool. When adding another VM to an
 existing pool, add its volume to that pool's `volumes` list rather than defining
 a second pool with the same name or UUID. It is reasonable to move a shared pool
-into `libvirt.nix` when multiple VM files need it.
+into `virtualization.nix` when multiple VM files need it.
 
 Volumes are created only when missing. NixVirt does not overwrite an existing
 volume or make its contents reproducible, and existing volumes omitted from the
@@ -239,9 +242,21 @@ Cockpit and `cockpit-machines` provide the browser UI:
 https://192.168.1.13:9090/
 ```
 
-Host configuration enables Cockpit, adds `christopher` to `libvirtd`, and allows
-TCP port `9090` on `br0`. Use the **Machines** page to inspect domains, access
-consoles, and perform routine start/stop operations.
+The reusable `modules/cockpit.nix` enables Cockpit, `cockpit-machines`, and the
+required libvirt D-Bus service and permissions. Machine configuration supplies
+the allowed web origin, firewall access, and user groups. On `lab-2`,
+`christopher` belongs to `libvirtd` and TCP port `9090` is allowed on `br0`.
+Other machines can import the same module without inheriting that address or
+firewall policy.
+
+Use the **Virtual machines** page to inspect domains, access consoles, and
+perform routine start/stop operations.
+
+The embedded graphical console supports VNC rather than SPICE. HAOS therefore
+uses VNC bound to `127.0.0.1`; Cockpit proxies it through the existing HTTPS
+connection, so no VNC port needs to be exposed on the LAN. Changing an existing
+VM between SPICE and VNC changes its domain definition and requires a planned
+restart.
 
 Persistent configuration belongs in the Nix declaration. Manual Cockpit changes
 may be overwritten during the next NixVirt reconciliation.
@@ -250,7 +265,7 @@ may be overwritten during the next NixVirt reconciliation.
 
 1. Choose a unique VM name, stable UUID, MAC address, and resources.
 2. Create `machines/lab-2/vm/<name>.nix`.
-3. Import it from `machines/lab-2/libvirt.nix`.
+3. Import it from `machines/lab-2/configuration.nix`.
 4. Create the shared ZFS dataset if it does not already exist.
 5. Declare a new volume in an existing pool, or declare one new pool.
 6. Supply an installer image or an existing guest disk.
@@ -378,7 +393,7 @@ disabled.
 
 ### `cloud-hypervisor` is marked insecure
 
-The host uses QEMU only. `libvirt.nix` overrides the unused `virtchd` service
+The host uses QEMU only. `virtualization.nix` overrides the unused `virtchd` service
 path so enabling NixOS libvirtd does not pull in the unrelated, currently
 insecure `cloud-hypervisor` package. Do not broadly allow insecure packages just
 to bypass this.
@@ -392,6 +407,6 @@ also be allowed on `br0`.
 ## Reuse and customization
 
 Keep VM-specific CPU, memory, firmware, devices, and storage in `vm/<name>.nix`.
-Keep daemon, Cockpit, user-group, and shared host settings in `libvirt.nix`.
+Keep daemon, Cockpit, user-group, and shared host settings in `virtualization.nix`.
 Add a helper only when several VMs repeat the same infrastructure pattern; keep
 hardware that affects guest identity visible in the VM's declaration.
