@@ -2,6 +2,9 @@
   "machines": {
     "lab-1": {
       "installedAt": 1798437383
+    },
+    "lab-2": {
+      "installedAt": 1798672075
     }
   }
 }
