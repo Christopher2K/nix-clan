@@ -2,5 +2,9 @@
   {
     "publickey": "age1sjf06730xgupm2esmhzm6ez0q35c3gz0853aglqze5purlkuxaps8p8qmv",
     "type": "age"
+  },
+  {
+    "publickey": "age1xxh9sex3ygdctgy3vc2qs40p758jce08dg4wfnhj40m6c2n935kqxkf8k9",
+    "type": "age"
   }
 ]
