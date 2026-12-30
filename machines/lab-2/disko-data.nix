@@ -86,6 +86,12 @@ in
             "com.sun:auto-snapshot" = "false";
           };
         };
+
+        libvirt = {
+          type = "zfs_fs";
+          mountpoint = "/storage/libvirt";
+          options."com.sun:auto-snapshot" = "false";
+        };
       };
     };
   };

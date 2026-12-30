@@ -1,0 +1,97 @@
+{
+  inputs,
+  lib,
+  pkgs,
+  ...
+}:
+
+let
+  nixvirt = inputs.NixVirt;
+  haos =
+    lib.recursiveUpdate
+      (nixvirt.lib.domain.templates.linux {
+        name = "haos";
+        uuid = "7e410cd1-03f4-4a67-bd82-f6297e3f3405";
+        vcpu.count = 2;
+        memory = {
+          count = 4;
+          unit = "GiB";
+        };
+        storage_vol = {
+          pool = "default";
+          volume = "haos.qcow2";
+        };
+        bridge_name = "br0";
+        net_iface_mac = "02:FA:57:AB:E9:82";
+        virtio_video = false;
+      })
+      {
+        os = {
+          loader = {
+            readonly = true;
+            secure = false;
+            type = "pflash";
+            path = "${pkgs.OVMF.fd}/FV/OVMF_CODE.fd";
+          };
+          nvram = {
+            template = "${pkgs.OVMF.fd}/FV/OVMF_VARS.fd";
+            path = "/storage/libvirt/haos.nvram";
+          };
+          boot = [ { dev = "hd"; } ];
+        };
+        devices = {
+          # Keep the NIC at the same PCI address used by Incus so HAOS retains enp5s0.
+          interface.address = {
+            type = "pci";
+            domain = 0;
+            bus = 5;
+            slot = 0;
+            function = 0;
+          };
+          memballoon = {
+            model = "virtio";
+            address = {
+              type = "pci";
+              domain = 0;
+              bus = 7;
+              slot = 0;
+              function = 0;
+            };
+          };
+        };
+        on_reboot = "restart";
+      };
+in
+{
+  virtualisation.libvirt.connections."qemu:///system" = {
+    pools = [
+      {
+        definition = nixvirt.lib.pool.writeXML {
+          name = "default";
+          uuid = "2e991bf7-136b-4217-bf9a-c7706f1f34b0";
+          type = "dir";
+          target.path = "/storage/libvirt";
+        };
+        active = true;
+        volumes = [
+          {
+            definition = nixvirt.lib.volume.writeXML {
+              name = "haos.qcow2";
+              capacity = {
+                count = 64;
+                unit = "GB";
+              };
+              target.format.type = "qcow2";
+            };
+          }
+        ];
+      }
+    ];
+    domains = [
+      {
+        definition = nixvirt.lib.domain.writeXML haos;
+        active = true;
+      }
+    ];
+  };
+}

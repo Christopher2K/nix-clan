@@ -6,6 +6,7 @@ This repository is the nix configuration for my whole homelab / infra.
 
 - [ZFS storage and dataset management](docs/zfs.md)
 - [Native NixOS containers](docs/containers.md)
+- [Virtual machines with NixVirt](docs/vms.md)
 - [Doop](docs/doop.md)
 - [Executor](docs/executor.md)
 - [Home Assistant](docs/homeassistant.md)

@@ -8,7 +8,7 @@
     ./containers/smtp-relay.nix
     ./containers/vaultwarden.nix
     ./disko-data.nix
-    ./incus.nix
+    ./libvirt.nix
     ./zfs.nix
   ];
 
