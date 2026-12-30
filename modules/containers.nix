@@ -1,6 +1,8 @@
 { lib }:
 
 let
+  network = import ./network.nix;
+
   mkContainerStorage =
     {
       name,
@@ -37,26 +39,28 @@ let
     {
       name,
       localAddress,
+      machineHostName ? name,
       config ? { },
       bindMounts ? { },
       storage ? null,
       autoStart ? true,
       privateUsers ? "no",
       hostBridge ? "br0",
-      gateway ? "192.168.1.1",
+      gateway ? network.lan.gateway,
+      nameservers ? network.lan.nameservers,
       stateVersion ? "26.05",
     }:
     let
       defaults = {
         networking = {
-          hostName = name;
+          hostName = machineHostName;
           useDHCP = false;
           useHostResolvConf = false;
           defaultGateway = {
             address = gateway;
             interface = "eth0";
           };
-          nameservers = [ gateway ];
+          inherit nameservers;
           firewall.enable = true;
         };
 

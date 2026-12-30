@@ -1,3 +1,6 @@
+let
+  network = import ./modules/network.nix;
+in
 {
   # Ensure this is unique among all clans you want to use.
   meta.name = "coollab";
@@ -15,7 +18,7 @@
   inventory.instances = {
     internet = {
       roles.default.machines."lab-2" = {
-        settings.host = "192.168.1.13";
+        settings.host = network.hosts.lab-2.address;
         settings.user = "root";
       };
     };

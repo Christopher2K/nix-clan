@@ -7,15 +7,18 @@
 
 let
   containerLib = import ../../../modules/containers.nix { inherit lib; };
+  network = import ../../../modules/network.nix;
+  service = network.services.omniroute;
   omnirouteUid = 1000;
   omnirouteGid = 1000;
-  localAddress = "192.168.1.101";
-  hostName = "omniroute.coollab.dev";
+  localAddress = service.address;
+  hostName = service.hostName;
 in
 lib.mkMerge [
   (containerLib.mkBridgeContainer {
     name = "omniroute";
-    localAddress = "${localAddress}/24";
+    localAddress = "${localAddress}/${toString network.lan.prefixLength}";
+    machineHostName = service.machineHostName;
     stateVersion = config.system.stateVersion;
 
     storage.directories = [

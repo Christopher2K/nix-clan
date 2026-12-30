@@ -4,6 +4,7 @@ This repository is the nix configuration for my whole homelab / infra.
 
 ## Documentation
 
+- [Network inventory and address allocation](docs/network.md)
 - [ZFS storage and dataset management](docs/zfs.md)
 - [Native NixOS containers](docs/containers.md)
 - [Virtual machines with NixVirt](docs/vms.md)

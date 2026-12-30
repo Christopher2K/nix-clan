@@ -1,4 +1,20 @@
+{ lib, ... }:
+
+let
+  network = import ../../modules/network.nix;
+  host = network.hosts.lab-2;
+  staticAddresses =
+    lib.mapAttrsToList (_: machine: machine.address) network.hosts
+    ++ lib.mapAttrsToList (_: service: service.address) network.services;
+in
 {
+  assertions = [
+    {
+      assertion = builtins.length staticAddresses == builtins.length (lib.unique staticAddresses);
+      message = "Duplicate static IPv4 address in modules/network.nix";
+    }
+  ];
+
   imports = [
     ./containers/doop.nix
     ./containers/executor.nix
@@ -20,16 +36,16 @@
 
     interfaces.br0.ipv4.addresses = [
       {
-        address = "192.168.1.13";
-        prefixLength = 24;
+        address = host.address;
+        prefixLength = network.lan.prefixLength;
       }
     ];
 
     defaultGateway = {
-      address = "192.168.1.1";
+      address = network.lan.gateway;
       interface = "br0";
     };
 
-    nameservers = [ "192.168.1.1" ];
+    nameservers = network.lan.nameservers;
   };
 }

@@ -7,13 +7,16 @@
 
 let
   containerLib = import ../../../modules/containers.nix { inherit lib; };
-  localAddress = "192.168.1.115";
-  hostName = "executor.coollab.dev";
+  network = import ../../../modules/network.nix;
+  service = network.services.executor;
+  localAddress = service.address;
+  hostName = service.hostName;
 in
 lib.mkMerge [
   (containerLib.mkBridgeContainer {
     name = "executor";
-    localAddress = "${localAddress}/24";
+    localAddress = "${localAddress}/${toString network.lan.prefixLength}";
+    machineHostName = service.machineHostName;
     stateVersion = config.system.stateVersion;
 
     storage.directories = [

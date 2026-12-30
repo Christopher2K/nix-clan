@@ -5,9 +5,10 @@ virtual machine named `haos` on `lab-2`. NixVirt declares the domain, its storag
 pool, and its volume in `machines/lab-2/vm/haos.nix`.
 
 The VM uses 2 CPUs, 4 GB RAM, a 64 GB QCOW2 root volume on `storage/libvirt`,
-UEFI with Secure Boot disabled, and the `br0` bridge. Its network address is
-`192.168.1.100`, with MAC address `02:FA:57:AB:E9:82`. Home Assistant Core listens
-on HTTP port `80`:
+UEFI with Secure Boot disabled, and the `br0` bridge. Its network identity is
+recorded in `modules/network.nix`: machine hostname `haos`, address
+`192.168.1.100`, and MAC address `02:FA:57:AB:E9:82`. Home Assistant Core
+listens on HTTP port `80`:
 
 ```text
 http://192.168.1.100/

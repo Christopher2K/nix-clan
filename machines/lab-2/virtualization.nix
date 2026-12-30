@@ -5,6 +5,7 @@
 }:
 
 let
+  network = import ../../modules/network.nix;
   nixvirt = inputs.NixVirt;
 in
 {
@@ -17,7 +18,7 @@ in
 
   users.users.christopher.extraGroups = [ "libvirtd" ];
 
-  services.cockpit.allowed-origins = [ "https://192.168.1.13:9090" ];
+  services.cockpit.allowed-origins = [ "https://${network.hosts.lab-2.address}:9090" ];
 
   systemd.tmpfiles.rules = [ "d /storage/libvirt 0755 root root - -" ];
 

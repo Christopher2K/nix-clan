@@ -6,11 +6,13 @@
 }:
 
 let
+  network = import ../../../modules/network.nix;
+  service = network.services.haos;
   nixvirt = inputs.NixVirt;
   haos =
     lib.recursiveUpdate
       (nixvirt.lib.domain.templates.linux {
-        name = "haos";
+        name = service.machineHostName;
         uuid = "7e410cd1-03f4-4a67-bd82-f6297e3f3405";
         vcpu.count = 2;
         memory = {
@@ -22,7 +24,7 @@ let
           volume = "haos.qcow2";
         };
         bridge_name = "br0";
-        net_iface_mac = "02:FA:57:AB:E9:82";
+        net_iface_mac = service.macAddress;
         virtio_video = false;
       })
       {

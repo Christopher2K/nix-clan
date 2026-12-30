@@ -8,19 +8,23 @@
 
 let
   containerLib = import ../../../modules/containers.nix { inherit lib; };
+  network = import ../../../modules/network.nix;
+  service = network.services.doop;
+  smtpAddress = network.services.smtp-relay.address;
   doopPkgs = inputs.nixpkgs-immich.legacyPackages.${pkgs.stdenv.hostPlatform.system};
   doopPackage = doopPkgs.callPackage ../../../packages/doop.nix { };
   doopUid = 10005;
   doopGid = 10005;
   postgresUid = 71;
   postgresGid = 71;
-  localAddress = "192.168.1.114";
-  hostName = "doop.coollab.dev";
+  localAddress = service.address;
+  hostName = service.hostName;
 in
 lib.mkMerge [
   (containerLib.mkBridgeContainer {
     name = "doop";
-    localAddress = "${localAddress}/24";
+    localAddress = "${localAddress}/${toString network.lan.prefixLength}";
+    machineHostName = service.machineHostName;
     stateVersion = config.system.stateVersion;
 
     storage.directories = [
@@ -116,7 +120,7 @@ lib.mkMerge [
               EMAIL_FROM = "Doop <hey@notifications.coollab.dev>";
               HOST = "127.0.0.1";
               PORT = "4400";
-              SMTP_HOST = "192.168.1.112";
+              SMTP_HOST = smtpAddress;
               SMTP_PORT = "25";
               SMTP_SECURE = "false";
             };

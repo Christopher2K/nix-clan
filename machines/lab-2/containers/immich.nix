@@ -8,18 +8,21 @@
 
 let
   containerLib = import ../../../modules/containers.nix { inherit lib; };
+  network = import ../../../modules/network.nix;
+  service = network.services.immich;
   immichPkgs = inputs.nixpkgs-immich.legacyPackages.${pkgs.stdenv.hostPlatform.system};
   immichUid = 10002;
   immichGid = 10002;
   postgresUid = 71;
   postgresGid = 71;
-  hostName = "photos.coollab.dev";
-  localAddress = "192.168.1.111";
+  hostName = service.hostName;
+  localAddress = service.address;
 in
 lib.mkMerge [
   (containerLib.mkBridgeContainer {
     name = "immich";
-    localAddress = "${localAddress}/24";
+    localAddress = "${localAddress}/${toString network.lan.prefixLength}";
+    machineHostName = service.machineHostName;
     stateVersion = config.system.stateVersion;
 
     storage.directories = [

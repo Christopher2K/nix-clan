@@ -7,14 +7,18 @@
 
 let
   containerLib = import ../../../modules/containers.nix { inherit lib; };
-  localAddress = "192.168.1.113";
+  network = import ../../../modules/network.nix;
+  service = network.services.vaultwarden;
+  smtpAddress = network.services.smtp-relay.address;
+  localAddress = service.address;
   vaultwardenUid = 10004;
   vaultwardenGid = 10004;
 in
 lib.mkMerge [
   (containerLib.mkBridgeContainer {
     name = "vaultwarden";
-    localAddress = "${localAddress}/24";
+    localAddress = "${localAddress}/${toString network.lan.prefixLength}";
+    machineHostName = service.machineHostName;
     stateVersion = config.system.stateVersion;
 
     storage.directories = [
@@ -103,7 +107,7 @@ lib.mkMerge [
         enable = true;
         dbBackend = "sqlite";
         backupDir = "/var/backup/vaultwarden";
-        domain = "vaultwarden.toyger-bass.ts.net";
+        domain = service.hostName;
         environmentFile = "/run/secrets/vaultwarden-environment";
 
         config = {
@@ -112,7 +116,7 @@ lib.mkMerge [
           SIGNUPS_ALLOWED = false;
           INVITATIONS_ALLOWED = true;
 
-          SMTP_HOST = "192.168.1.112";
+          SMTP_HOST = smtpAddress;
           SMTP_PORT = 25;
           SMTP_SECURITY = "off";
           SMTP_FROM = "hey@notifications.coollab.dev";

@@ -7,19 +7,23 @@
 
 let
   containerLib = import ../../../modules/containers.nix { inherit lib; };
-  localAddress = "192.168.1.112";
+  network = import ../../../modules/network.nix;
+  service = network.services.smtp-relay;
+  localAddress = service.address;
+  hostName = service.hostName;
   mailpitUid = 10003;
   mailpitGid = 10003;
   trustedNetworks = [
     "127.0.0.0/8"
     "[::1]/128"
-    "192.168.1.0/24"
+    "${network.lan.network}/${toString network.lan.prefixLength}"
   ];
 in
 lib.mkMerge [
   (containerLib.mkBridgeContainer {
     name = "smtp-relay";
-    localAddress = "${localAddress}/24";
+    localAddress = "${localAddress}/${toString network.lan.prefixLength}";
+    machineHostName = service.machineHostName;
     stateVersion = config.system.stateVersion;
 
     storage.directories = [
@@ -80,7 +84,7 @@ lib.mkMerge [
         database = "mailpit.db";
         max = 500;
         max-age = "30d";
-        allowed-hosts = "smtp.coollab.dev";
+        allowed-hosts = hostName;
         ui-auth-file = "%d/mailpit-ui-auth";
         disable-version-check = true;
         block-remote-css-and-fonts = true;
@@ -99,7 +103,7 @@ lib.mkMerge [
         transport = "mailpit.local mailpit:[127.0.0.1]:1025\n";
 
         settings.main = {
-          myhostname = "smtp.coollab.dev";
+          myhostname = hostName;
           mydomain = "coollab.dev";
           myorigin = "notifications.coollab.dev";
           mydestination = [ ];

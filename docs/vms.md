@@ -22,15 +22,19 @@ and application data remain stateful.
 
 ## Minimal virtual machine
 
-A VM can start from NixVirt's Linux template and override only what it needs:
+Register the VM's address, `machineHostName`, and `macAddress` in
+`modules/network.nix` first. A VM can then start from NixVirt's Linux template
+and override only what it needs:
 
 ```nix
 { inputs, lib, pkgs, ... }:
 
 let
+  network = import ../../../modules/network.nix;
+  service = network.services.example;
   nixvirt = inputs.NixVirt;
   example = lib.recursiveUpdate (nixvirt.lib.domain.templates.linux {
-    name = "example";
+    name = service.machineHostName;
     uuid = "6d7dd2ab-b0ff-4f1c-b150-e84b9242f7e0";
     vcpu.count = 2;
     memory = {
@@ -43,7 +47,7 @@ let
     };
     install_vol = "/storage/libvirt/images/installer.iso";
     bridge_name = "br0";
-    net_iface_mac = "52:54:00:12:34:56";
+    net_iface_mac = service.macAddress;
   }) {
     os = {
       loader = {
@@ -177,14 +181,16 @@ VMs attach directly to the host's existing LAN bridge:
 ```nix
 {
   bridge_name = "br0";
-  net_iface_mac = "52:54:00:12:34:56";
+  net_iface_mac = service.macAddress;
 }
 ```
 
 No libvirt NAT network is required. The guest configures its own address through
 DHCP or its OS network settings; the host bridge and guest firewall are separate
-concerns. Use the guest's MAC address in a DHCP reservation when it needs a
-stable address.
+concerns. Register the VM in `modules/network.nix` and use its `macAddress` in an
+external DHCP reservation for the inventory's `address`. Configure the guest OS
+hostname to match `machineHostName`; NixVirt's domain name alone does not set the
+hostname inside the guest.
 
 PCI addresses can matter to the guest. Linux interface names often include the
 PCI slot, so moving a NIC can rename `enp5s0` to `enp1s0` and prevent an existing
@@ -264,33 +270,35 @@ may be overwritten during the next NixVirt reconciliation.
 ## Deployment
 
 1. Choose a unique VM name, stable UUID, MAC address, and resources.
-2. Create `machines/lab-2/vm/<name>.nix`.
-3. Import it from `machines/lab-2/configuration.nix`.
-4. Create the shared ZFS dataset if it does not already exist.
-5. Declare a new volume in an existing pool, or declare one new pool.
-6. Supply an installer image or an existing guest disk.
-7. Validate the configuration:
+2. Register its address, `machineHostName`, and `macAddress` in
+   `modules/network.nix`.
+3. Create `machines/lab-2/vm/<name>.nix`.
+4. Import it from `machines/lab-2/configuration.nix`.
+5. Create the shared ZFS dataset if it does not already exist.
+6. Declare a new volume in an existing pool, or declare one new pool.
+7. Supply an installer image or an existing guest disk.
+8. Validate the configuration:
 
    ```bash
    nix flake check --no-build
    ```
 
-8. Deploy:
+9. Deploy:
 
    ```bash
    clan machines update lab-2
    ```
 
-9. Inspect the result before installing or booting the guest:
+10. Inspect the result before installing or booting the guest:
 
-   ```bash
-   sudo systemctl status nixvirt.service
-   sudo virsh list --all
-   sudo virsh dumpxml example
-   sudo virsh vol-info --pool default example.qcow2
-   ```
+    ```bash
+    sudo systemctl status nixvirt.service
+    sudo virsh list --all
+    sudo virsh dumpxml example
+    sudo virsh vol-info --pool default example.qcow2
+    ```
 
-10. Open the Cockpit console to install or configure the guest OS.
+11. Open the Cockpit console to install or configure the guest OS.
 
 When introducing libvirt to a host with existing VMs, initially use `active =
 false` until the disk and generated XML have been verified. Never run old and

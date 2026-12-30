@@ -17,15 +17,22 @@ the container `nextcloud` serves `https://cloud.coollab.dev`.
 
 ## Minimal container
 
+Register the service and allocate its address in `modules/network.nix` first, following
+the [network inventory guide](network.md). Then reference that entry from the
+container module:
+
 ```nix
 { config, lib, ... }:
 
 let
   containerLib = import ../../../modules/containers.nix { inherit lib; };
+  network = import ../../../modules/network.nix;
+  service = network.services.example;
 in
 containerLib.mkBridgeContainer {
   name = "example";
-  localAddress = "192.168.1.212/24";
+  localAddress = "${service.address}/${toString network.lan.prefixLength}";
+  machineHostName = service.machineHostName;
   stateVersion = config.system.stateVersion;
 
   config = {
@@ -67,11 +74,12 @@ service remains explicit in the container's `config`.
 | `privateNetwork` | `true` | Gives the container its own network namespace |
 | `privateUsers` | `"no"` | Keeps host/container UID mappings predictable |
 | `hostBridge` | `"br0"` | Uses the existing LAN bridge |
+| `machineHostName` | Container name | Sets the machine hostname inside the container |
 | `bindMounts` | `{ }` | Exposes no host paths by default |
 | `useDHCP` | `false` | Uses the supplied static address |
 | `useHostResolvConf` | `false` | Avoids inheriting an unusable host resolver file |
 | `services.resolved.enable` | `true` | Provides working DNS inside the container |
-| Gateway and nameserver | `192.168.1.1` | Uses the current LAN router |
+| Gateway and nameservers | `network.lan` values | Uses the centrally defined LAN settings |
 | Firewall | Enabled; SSH plus explicitly allowed ports | Limits inbound access to required services |
 | Container SSH | Enabled with the admin key; passwords disabled | Key-only remote administration |
 | `stateVersion` | Inherited from the host | Prevents accidental state-version changes |
@@ -92,17 +100,17 @@ The important outer settings are:
 {
   privateNetwork = true;
   hostBridge = "br0";
-  localAddress = "192.168.1.212/24";
+  localAddress = "${service.address}/${toString network.lan.prefixLength}";
 }
 ```
 
-Choose an unused LAN address and avoid conflicts with DHCP allocations and
-other machines.
+Choose an unused LAN address and register it in `modules/network.nix`. Avoid conflicts
+with DHCP allocations, other machines, and devices not managed by this
+repository.
 
-The helper configures the container's gateway and nameserver as
-`192.168.1.1`. It also enables `systemd-resolved` and disables host
-`resolv.conf` inheritance. Both settings are required for reliable DNS in this
-setup.
+The helper configures the container's gateway and nameservers from
+`network.lan`. It also enables `systemd-resolved` and disables host `resolv.conf`
+inheritance. Both settings are required for reliable DNS in this setup.
 
 Firewall rules and service listeners are separate:
 
@@ -132,7 +140,8 @@ Then request directories through the container helper:
 ```nix
 containerLib.mkBridgeContainer {
   name = "example";
-  localAddress = "192.168.1.212/24";
+  localAddress = "${service.address}/${toString network.lan.prefixLength}";
+  machineHostName = service.machineHostName;
   stateVersion = config.system.stateVersion;
 
   storage.directories = [
@@ -257,24 +266,25 @@ configuration beyond what `mkBridgeContainer` returns.
 
 ## Deployment
 
-1. Choose an unused container name and LAN address.
-2. Create a file under `machines/lab-2/containers/`.
-3. Import it from `machines/lab-2/configuration.nix`.
-4. Create the shared ZFS dataset if it does not already exist.
-5. Generate required secrets.
-6. Validate the configuration:
+1. Choose an unused container name.
+2. Register the service and allocate its LAN address in `modules/network.nix`.
+3. Create a file under `machines/lab-2/containers/`.
+4. Import it from `machines/lab-2/configuration.nix`.
+5. Create the shared ZFS dataset if it does not already exist.
+6. Generate required secrets.
+7. Validate the configuration:
 
    ```bash
    nix flake check --no-build
    ```
 
-7. Deploy:
+8. Deploy:
 
    ```bash
    clan machines update lab-2
    ```
 
-8. Verify the container and its services:
+9. Verify the container and its services:
 
    ```bash
    sudo systemctl status container@example.service
