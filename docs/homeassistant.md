@@ -1,8 +1,8 @@
-# Home Assistant on `lab-2`
+# Home Assistant on `lab-1`
 
 Home Assistant OS 18.4 with Home Assistant Core 2026.12.4 runs as the libvirt/QEMU
-virtual machine named `haos` on `lab-2`. NixVirt declares the domain, its storage
-pool, and its volume in `machines/lab-2/vm/haos.nix`.
+virtual machine named `haos` on `lab-1`. NixVirt declares the domain, its storage
+pool, and its volume in `machines/lab-1/vm/haos.nix`.
 
 The VM uses 2 CPUs, 4 GB RAM, a 64 GB QCOW2 root volume on `storage/libvirt`,
 UEFI with Secure Boot disabled, and the `br0` bridge. Its network identity is
@@ -17,7 +17,7 @@ http://192.168.1.100/
 Cockpit provides the browser interface for the VM and its console:
 
 ```text
-https://192.168.1.13:9090/
+https://192.168.1.50:9090/
 ```
 
 The Cloudflared add-on is enabled and running. NetworkManager uses `enp5s0`

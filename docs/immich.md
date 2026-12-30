@@ -1,4 +1,4 @@
-# Immich on `lab-2`
+# Immich on `lab-1`
 
 Immich runs in the native NixOS container named `immich` at
 `192.168.1.103/24`. Cloudflare Tunnel publishes it as
@@ -11,7 +11,7 @@ and direct LAN access. Cloudflare terminates public HTTPS and forwards requests
 through its encrypted tunnel to `http://127.0.0.1:2283`.
 
 The server and machine-learning packages and the Immich NixOS module come from
-the separately pinned `nixpkgs-immich` input. The rest of `lab-2` remains on the
+the separately pinned `nixpkgs-immich` input. The rest of `lab-1` remains on the
 Clan-controlled NixOS 26.05 package set. This avoids deploying the vulnerable
 Immich 2.7.5 package from that older package set without upgrading the entire
 host.
@@ -37,7 +37,7 @@ Cloudflare dashboard. Initially leave its public hostname route disabled or
 uncreated so the first administrator can be created over the LAN.
 
 When the dashboard asks you to install a connector, copy its **connector token**.
-Only that tunnel-specific token is deployed to `lab-2`; no account API key,
+Only that tunnel-specific token is deployed to `lab-1`; no account API key,
 account certificate, or `cert.pem` is needed.
 
 After the initial account setup, add a public hostname with these values:
@@ -78,7 +78,7 @@ does not require another dataset or mount unit.
 Paste the dashboard connector token when prompted:
 
 ```bash
-clan vars generate lab-2 --generator cloudflared-immich
+clan vars generate lab-1 --generator cloudflared-immich
 ```
 
 PostgreSQL uses local Unix-socket authentication, so no database-password secret
@@ -88,8 +88,8 @@ is required.
 
 ```bash
 nix flake check --no-build
-nix build .#nixosConfigurations.lab-2.config.system.build.toplevel
-clan machines update lab-2
+nix build .#nixosConfigurations.lab-1.config.system.build.toplevel
+clan machines update lab-1
 ```
 
 The host creates the bind-mount directories with fixed service UID/GIDs and
@@ -104,7 +104,7 @@ administration settings, then enable the Cloudflare public hostname.
 
 ## Operations
 
-Enter the container from `lab-2`:
+Enter the container from `lab-1`:
 
 ```bash
 sudo nixos-container root-login immich
@@ -164,7 +164,7 @@ database migration.
 Rotate only the tunnel credential when necessary:
 
 ```bash
-clan vars generate lab-2 --generator cloudflared-immich --regenerate
+clan vars generate lab-1 --generator cloudflared-immich --regenerate
 ```
 
 ## Disable public access

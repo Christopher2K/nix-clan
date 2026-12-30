@@ -1,8 +1,8 @@
 # Virtual machines with NixVirt
 
-This guide describes the libvirt/QEMU virtual-machine pattern used on `lab-2`.
-The working example is `machines/lab-2/vm/haos.nix`; host-level virtualization
-settings live in `machines/lab-2/virtualization.nix`.
+This guide describes the libvirt/QEMU virtual-machine pattern used on `lab-1`.
+The working example is `machines/lab-1/vm/haos.nix`; host-level virtualization
+settings live in `machines/lab-1/virtualization.nix`.
 
 The configuration has three layers:
 
@@ -77,7 +77,7 @@ in
 }
 ```
 
-Import it from `machines/lab-2/configuration.nix`:
+Import it from `machines/lab-1/configuration.nix`:
 
 ```nix
 {
@@ -149,7 +149,7 @@ disk replacement as separate storage operations.
 
 VM files live on the shared `storage/libvirt` ZFS dataset, mounted at
 `/storage/libvirt`. The dataset is declared in
-`machines/lab-2/disko-data.nix`.
+`machines/lab-1/disko-data.nix`.
 
 Create it once, before activating its mount unit:
 
@@ -245,12 +245,12 @@ list null when managing it elsewhere.
 Cockpit and `cockpit-machines` provide the browser UI:
 
 ```text
-https://192.168.1.13:9090/
+https://192.168.1.50:9090/
 ```
 
 The reusable `modules/cockpit.nix` enables Cockpit, `cockpit-machines`, and the
 required libvirt D-Bus service and permissions. Machine configuration supplies
-the allowed web origin, firewall access, and user groups. On `lab-2`,
+the allowed web origin, firewall access, and user groups. On `lab-1`,
 `christopher` belongs to `libvirtd` and TCP port `9090` is allowed on `br0`.
 Other machines can import the same module without inheriting that address or
 firewall policy.
@@ -272,8 +272,8 @@ may be overwritten during the next NixVirt reconciliation.
 1. Choose a unique VM name, stable UUID, MAC address, and resources.
 2. Register its address, `machineHostName`, and `macAddress` in
    `modules/network.nix`.
-3. Create `machines/lab-2/vm/<name>.nix`.
-4. Import it from `machines/lab-2/configuration.nix`.
+3. Create `machines/lab-1/vm/<name>.nix`.
+4. Import it from `machines/lab-1/configuration.nix`.
 5. Create the shared ZFS dataset if it does not already exist.
 6. Declare a new volume in an existing pool, or declare one new pool.
 7. Supply an installer image or an existing guest disk.
@@ -286,7 +286,7 @@ may be overwritten during the next NixVirt reconciliation.
 9. Deploy:
 
    ```bash
-   clan machines update lab-2
+   clan machines update lab-1
    ```
 
 10. Inspect the result before installing or booting the guest:

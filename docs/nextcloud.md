@@ -1,4 +1,4 @@
-# Nextcloud on `lab-2`
+# Nextcloud on `lab-1`
 
 Nextcloud runs in the native NixOS container named `nextcloud` at
 `192.168.1.102/24`. Cloudflare Tunnel publishes it as
@@ -29,13 +29,13 @@ Cloudflare dashboard. Add a public hostname with these values:
 - Service URL: `127.0.0.1:80`
 
 When the dashboard asks you to install a connector, copy its **connector token**.
-Only that tunnel-specific token is deployed to `lab-2`; no account API key,
+Only that tunnel-specific token is deployed to `lab-1`; no account API key,
 account certificate, or `cert.pem` is needed. The dashboard manages the public
 route, while the connector runs inside the Nextcloud container.
 
 ## First deployment
 
-### 1. Create the shared dataset on `lab-2`
+### 1. Create the shared dataset on `lab-1`
 
 Create this once before activating its mount unit:
 
@@ -55,20 +55,20 @@ service later does not require another dataset or mount unit.
 Generate the initial Nextcloud admin password:
 
 ```bash
-clan vars generate lab-2 --generator nextcloud-admin
+clan vars generate lab-1 --generator nextcloud-admin
 ```
 
 Generate the Cloudflare secret, pasting the dashboard connector token when
 prompted:
 
 ```bash
-clan vars generate lab-2 --generator cloudflared-nextcloud
+clan vars generate lab-1 --generator cloudflared-nextcloud
 ```
 
 ### 3. Deploy
 
 ```bash
-clan machines update lab-2
+clan machines update lab-1
 ```
 
 The host creates the bind-mount directories with fixed service UID/GIDs and
@@ -79,7 +79,7 @@ starts the container only after all required storage mounts are available.
 Retrieve the generated initial admin password:
 
 ```bash
-clan vars get lab-2 nextcloud-admin/admin-password
+clan vars get lab-1 nextcloud-admin/admin-password
 ```
 
 Then sign in as `admin` at `https://cloud.coollab.dev`, create a separate
@@ -87,7 +87,7 @@ personal, non-administrator user, and enable 2FA.
 
 ## Operations
 
-Enter the container from `lab-2`:
+Enter the container from `lab-1`:
 
 ```bash
 sudo nixos-container root-login nextcloud
@@ -133,7 +133,7 @@ Nextcloud instead.
 Rotate only the tunnel credential when necessary:
 
 ```bash
-clan vars generate lab-2 --generator cloudflared-nextcloud --regenerate
+clan vars generate lab-1 --generator cloudflared-nextcloud --regenerate
 ```
 
 Upgrade Nextcloud one major version at a time and back up the shared container

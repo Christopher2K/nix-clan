@@ -1,4 +1,4 @@
-# Executor on `lab-2`
+# Executor on `lab-1`
 
 Executor 2.0.0-beta.79 runs in the native NixOS container named `executor` at
 `192.168.1.107/24`. The outer container uses Podman to run the pinned official
@@ -30,8 +30,8 @@ directory for rollback. ZFS snapshots are not an independent backup.
 To replace the connector token, create a token in Cloudflare and store it with:
 
 ```bash
-clan vars set lab-2 cloudflared-executor/cloudflared-token --flake path:.
-clan machines update lab-2 --flake path:. --target-host root@192.168.1.13
+clan vars set lab-1 cloudflared-executor/cloudflared-token --flake path:.
+clan machines update lab-1 --flake path:. --target-host root@192.168.1.50
 ```
 
 The dashboard-managed origin must remain `http://127.0.0.1:4400`.
@@ -40,7 +40,7 @@ The dashboard-managed origin must remain `http://127.0.0.1:4400`.
 
 ```bash
 nix flake check path:. --no-build
-clan machines update lab-2 --flake path:. --target-host root@192.168.1.13
+clan machines update lab-1 --flake path:. --target-host root@192.168.1.50
 ```
 
 The shared `storage/containers` dataset must already exist. The first start
@@ -79,12 +79,12 @@ sudo nixos-container run executor -- journalctl \
 
 Review the upstream release notes and stop Executor to make a consistent backup
 of `/var/lib/executor` before upgrading. Update the image tag in
-`machines/lab-2/containers/executor.nix` and the version at the top of this
+`machines/lab-1/containers/executor.nix` and the version at the top of this
 document, then validate and deploy:
 
 ```bash
 nix flake check path:. --no-build
-clan machines update lab-2 --flake path:. --target-host root@192.168.1.13
+clan machines update lab-1 --flake path:. --target-host root@192.168.1.50
 ```
 
 The OCI runtime uses `--cgroups=disabled` because it runs inside the native

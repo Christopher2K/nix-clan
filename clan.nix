@@ -7,7 +7,7 @@ in
   meta.domain = "coollab.dev";
 
   inventory.machines = {
-    lab-2 = {
+    lab-1 = {
       tags = [
         "server"
         "storage"
@@ -17,8 +17,8 @@ in
 
   inventory.instances = {
     internet = {
-      roles.default.machines."lab-2" = {
-        settings.host = network.hosts.lab-2.address;
+      roles.default.machines."lab-1" = {
+        settings.host = network.hosts.lab-1.address;
         settings.user = "root";
       };
     };
@@ -39,7 +39,7 @@ in
 
     user-christopher = {
       module.name = "users";
-      roles.default.machines."lab-2" = { };
+      roles.default.machines."lab-1" = { };
       roles.default.tags = [ "all" ];
       roles.default.settings = {
         user = "christopher";

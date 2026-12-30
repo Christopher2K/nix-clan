@@ -1,8 +1,8 @@
 # Native NixOS containers
 
-This guide describes the native NixOS container pattern used on `lab-2`. The
-working examples are `machines/lab-2/containers/omniroute.nix` and
-`machines/lab-2/containers/nextcloud.nix`; reusable helpers live in
+This guide describes the native NixOS container pattern used on `lab-1`. The
+working examples are `machines/lab-1/containers/omniroute.nix` and
+`machines/lab-1/containers/nextcloud.nix`; reusable helpers live in
 `modules/containers.nix`.
 
 A container has two configuration layers:
@@ -53,7 +53,7 @@ containerLib.mkBridgeContainer {
 }
 ```
 
-Import the file from `machines/lab-2/configuration.nix`:
+Import the file from `machines/lab-1/configuration.nix`:
 
 ```nix
 {
@@ -213,7 +213,7 @@ clan.core.vars.generators.example-admin = {
 Generate it before deployment:
 
 ```bash
-clan vars generate lab-2 --generator example-admin
+clan vars generate lab-1 --generator example-admin
 ```
 
 Bind only that file into the container:
@@ -246,7 +246,7 @@ No router forwarding is required. The tunnel provides the public HTTPS
 endpoint while the local origin uses HTTP only over loopback.
 
 See `containers.nextcloud.systemd.services.cloudflared-tunnel-coollab-nextcloud`
-in `machines/lab-2/containers/nextcloud.nix` for the concrete `DynamicUser` and
+in `machines/lab-1/containers/nextcloud.nix` for the concrete `DynamicUser` and
 `LoadCredential` pattern.
 
 ## Nextcloud example
@@ -268,8 +268,8 @@ configuration beyond what `mkBridgeContainer` returns.
 
 1. Choose an unused container name.
 2. Register the service and allocate its LAN address in `modules/network.nix`.
-3. Create a file under `machines/lab-2/containers/`.
-4. Import it from `machines/lab-2/configuration.nix`.
+3. Create a file under `machines/lab-1/containers/`.
+4. Import it from `machines/lab-1/configuration.nix`.
 5. Create the shared ZFS dataset if it does not already exist.
 6. Generate required secrets.
 7. Validate the configuration:
@@ -281,7 +281,7 @@ configuration beyond what `mkBridgeContainer` returns.
 8. Deploy:
 
    ```bash
-   clan machines update lab-2
+   clan machines update lab-1
    ```
 
 9. Verify the container and its services:

@@ -1,4 +1,4 @@
-# Doop on `lab-2`
+# Doop on `lab-1`
 
 Doop 0.21.0 runs in the native NixOS container named `doop` at
 `192.168.1.106/24`. The package is built from the pinned upstream release in
@@ -60,7 +60,7 @@ The `doop-auth` generator creates a random Better Auth secret and a separate
 AES-256 key used to encrypt connected model credentials and integration tokens:
 
 ```bash
-clan vars generate lab-2 --generator doop-auth --flake path:.
+clan vars generate lab-1 --generator doop-auth --flake path:.
 ```
 
 Keep these secrets stable. Replacing the auth secret signs out every user and
@@ -73,18 +73,18 @@ Confirm that `192.168.1.106` is unused and outside DHCP allocations, then run:
 
 ```bash
 nix flake check path:. --no-build
-clan vars generate lab-2 --generator doop-auth --flake path:.
-clan machines update lab-2 --flake path:. --target-host root@192.168.1.13
+clan vars generate lab-1 --generator doop-auth --flake path:.
+clan machines update lab-1 --flake path:. --target-host root@192.168.1.50
 ```
 
 The shared `storage/containers` dataset must already exist. The first build
-compiles Doop and its frontend on `lab-2` and can take some time.
+compiles Doop and its frontend on `lab-1` and can take some time.
 
 Create the public hostname in Cloudflare and set its origin to
 `http://localhost:4400`. Store the dashboard connector token with:
 
 ```bash
-clan vars generate lab-2 --generator cloudflared-doop --flake path:.
+clan vars generate lab-1 --generator cloudflared-doop --flake path:.
 ```
 
 
@@ -147,9 +147,9 @@ migrations.
 
    ```bash
    nix flake check path:. --no-build
-   clan machines update lab-2 --flake path:. --target-host root@192.168.1.13
+   clan machines update lab-1 --flake path:. --target-host root@192.168.1.50
    ```
 
-The deployment builds Doop on `lab-2`, and migrations run automatically at
+The deployment builds Doop on `lab-1`, and migrations run automatically at
 startup. Do not regenerate `doop-auth`: its secrets must remain stable so
 sessions and connected model credentials keep working.

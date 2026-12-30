@@ -1,4 +1,4 @@
-# SMTP relay on `lab-2`
+# SMTP relay on `lab-1`
 
 The native NixOS container named `smtp-relay` provides outbound-only SMTP for LAN
 applications at `192.168.1.104:25`. Postfix accepts messages from trusted LAN
@@ -46,7 +46,7 @@ always uses authentication and verified TLS.
 
 Before deployment, confirm that `192.168.1.104` is unused and outside the DHCP
 allocation range. To reduce access further, replace `192.168.1.0/24` in
-`machines/lab-2/containers/smtp-relay.nix` with individual application addresses
+`machines/lab-1/containers/smtp-relay.nix` with individual application addresses
 using `/32` suffixes. Do not remove the loopback entries.
 
 ## Generate the upstream secret
@@ -54,7 +54,7 @@ using `/32` suffixes. Do not remove the loopback entries.
 After creating the SMTP2GO SMTP user, run:
 
 ```bash
-clan vars generate lab-2 --generator smtp2go-relay --flake path:.
+clan vars generate lab-1 --generator smtp2go-relay --flake path:.
 ```
 
 The generator prompts for the username and password and produces a Postfix
@@ -66,7 +66,7 @@ reserved UID/GID 13.
 Regenerate it when rotating the SMTP2GO credential:
 
 ```bash
-clan vars generate lab-2 --generator smtp2go-relay --regenerate --flake path:.
+clan vars generate lab-1 --generator smtp2go-relay --regenerate --flake path:.
 ```
 
 Then reload Postfix inside the container:
@@ -81,14 +81,14 @@ Validate locally, generate the secret, and deploy:
 
 ```bash
 nix flake check path:. --no-build
-clan vars generate lab-2 --generator smtp2go-relay --flake path:.
-clan vars generate lab-2 --generator mailpit-ui --flake path:.
-clan machines update lab-2 --flake path:. --target-host root@192.168.1.13
+clan vars generate lab-1 --generator smtp2go-relay --flake path:.
+clan vars generate lab-1 --generator mailpit-ui --flake path:.
+clan machines update lab-1 --flake path:. --target-host root@192.168.1.50
 ```
 
 The `path:.` reference includes new files before they are tracked by Git. The
-explicit target builds on `lab-2` and avoids relying on LAN DNS for
-`lab-2.coollab.dev` when deploying from the macOS administration machine.
+explicit target builds on `lab-1` and avoids relying on LAN DNS for
+`lab-1.coollab.dev` when deploying from the macOS administration machine.
 
 The shared `storage/containers` dataset must already exist. Persistent service
 state is mapped as follows:
@@ -143,20 +143,20 @@ the contents of earlier deliveries.
 Generate the dashboard credential before deploying it:
 
 ```bash
-clan vars generate lab-2 --generator mailpit-ui --flake path:.
+clan vars generate lab-1 --generator mailpit-ui --flake path:.
 ```
 
 Retrieve the generated `admin:password` pair:
 
 ```bash
-clan vars get lab-2 mailpit-ui/ui-auth
+clan vars get lab-1 mailpit-ui/ui-auth
 ```
 
 To rotate the credential, regenerate the var, deploy it, and restart Mailpit:
 
 ```bash
-clan vars generate lab-2 --generator mailpit-ui --regenerate --flake path:.
-clan machines update lab-2 --flake path:. --target-host root@192.168.1.13
+clan vars generate lab-1 --generator mailpit-ui --regenerate --flake path:.
+clan machines update lab-1 --flake path:. --target-host root@192.168.1.50
 sudo nixos-container run smtp-relay -- systemctl restart mailpit-archive.service
 ```
 
@@ -165,7 +165,7 @@ service user does not need direct access to the host secret.
 
 ## Verification
 
-Check the container and Postfix service from `lab-2`:
+Check the container and Postfix service from `lab-1`:
 
 ```bash
 sudo systemctl status container@smtp-relay.service

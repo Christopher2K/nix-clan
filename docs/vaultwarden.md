@@ -1,4 +1,4 @@
-# Vaultwarden on `lab-2`
+# Vaultwarden on `lab-1`
 
 Vaultwarden runs in the native NixOS container named `vaultwarden` at
 `192.168.1.105/24`. Tailscale Serve provides tailnet-only HTTPS access at
@@ -51,13 +51,13 @@ Generate a random admin token and an environment file containing its Argon2id
 PHC hash:
 
 ```bash
-clan vars generate lab-2 --generator vaultwarden-admin --flake path:.
+clan vars generate lab-1 --generator vaultwarden-admin --flake path:.
 ```
 
 Retrieve the token when admin access is needed:
 
 ```bash
-clan vars get lab-2 vaultwarden-admin/token --flake path:.
+clan vars get lab-1 vaultwarden-admin/token --flake path:.
 ```
 
 Use this token, not the Argon2id hash in the `environment` file, when signing
@@ -70,11 +70,11 @@ Confirm that `192.168.1.105` is unused and outside DHCP allocations, then run:
 
 ```bash
 nix flake check path:. --no-build
-clan vars generate lab-2 --generator vaultwarden-admin --flake path:.
-clan machines update lab-2 --flake path:. --target-host root@192.168.1.13
+clan vars generate lab-1 --generator vaultwarden-admin --flake path:.
+clan machines update lab-1 --flake path:. --target-host root@192.168.1.50
 ```
 
-The explicit target builds on `lab-2` and avoids relying on LAN DNS. Ensure new
+The explicit target builds on `lab-1` and avoids relying on LAN DNS. Ensure new
 files are included in the flake source before deploying. The shared
 `storage/containers` dataset must already exist; no additional dataset or Disko
 declaration is needed.

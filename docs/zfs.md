@@ -1,6 +1,6 @@
-# ZFS storage on `lab-2`
+# ZFS storage on `lab-1`
 
-`lab-2` has a ZFS pool named `storage` backed by two mirrored vdevs:
+`lab-1` has a ZFS pool named `storage` backed by two mirrored vdevs:
 
 ```text
 storage
@@ -14,10 +14,10 @@ pool. ZFS redundancy and snapshots are not backups.
 
 The pool uses `ashift=12`, LZ4 compression, and `atime=off`. Monthly scrubs,
 SMART monitoring, boot-time imports, and automatic snapshots are configured in
-`machines/lab-2/zfs.nix`. Clan enables the ZFS snapshot timers; individual
+`machines/lab-1/zfs.nix`. Clan enables the ZFS snapshot timers; individual
 datasets opt in with `com.sun:auto-snapshot=true`.
 
-Datasets are declared in `machines/lab-2/disko-data.nix`:
+Datasets are declared in `machines/lab-1/disko-data.nix`:
 
 | Dataset | Mountpoint | Automatic snapshots |
 | --- | --- | --- |
@@ -65,7 +65,7 @@ failures.
 ## Add a dataset
 
 First add a matching declaration to
-`machines/lab-2/disko-data.nix`. Then create it before updating `lab-2`:
+`machines/lab-1/disko-data.nix`. Then create it before updating `lab-1`:
 
 ```bash
 sudo zfs create \
@@ -78,12 +78,12 @@ The dataset inherits `compression=lz4` and `atime=off` from `storage`. After
 `storage/example` exists and is mounted, deploy the configuration:
 
 ```bash
-clan machines update lab-2
+clan machines update lab-1
 ```
 
 Alternatively, apply the data-only Disko configuration in `format,mount` mode
 before deploying. Do not run the OS Disko configuration: the data-only
-configuration is exposed separately as `diskoConfigurations."lab-2-data"` to
+configuration is exposed separately as `diskoConfigurations."lab-1-data"` to
 avoid including the NVMe system disk.
 
 To create a child dataset:
