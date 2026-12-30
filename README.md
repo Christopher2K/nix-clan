@@ -9,3 +9,4 @@ This repository is the nix configuration for my whole homelab / infra.
 - [Immich](docs/immich.md)
 - [Nextcloud](docs/nextcloud.md)
 - [SMTP relay](docs/smtp-relay.md)
+- [Vaultwarden](docs/vaultwarden.md)
