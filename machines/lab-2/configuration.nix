@@ -1,5 +1,6 @@
 {
   imports = [
+    ./containers/doop.nix
     ./containers/hello.nix
     ./containers/immich.nix
     ./containers/nextcloud.nix
