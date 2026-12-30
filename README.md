@@ -8,3 +8,4 @@ This repository is the nix configuration for my whole homelab / infra.
 - [Native NixOS containers](docs/containers.md)
 - [Immich](docs/immich.md)
 - [Nextcloud](docs/nextcloud.md)
+- [SMTP relay](docs/smtp-relay.md)
