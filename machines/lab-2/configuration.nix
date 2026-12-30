@@ -4,6 +4,7 @@
     ./containers/hello.nix
     ./containers/immich.nix
     ./containers/nextcloud.nix
+    ./containers/omniroute.nix
     ./containers/smtp-relay.nix
     ./containers/vaultwarden.nix
     ./disko-data.nix
