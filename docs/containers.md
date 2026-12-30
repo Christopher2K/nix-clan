@@ -1,7 +1,7 @@
 # Native NixOS containers
 
 This guide describes the native NixOS container pattern used on `lab-2`. The
-working examples are `machines/lab-2/containers/hello.nix` and
+working examples are `machines/lab-2/containers/omniroute.nix` and
 `machines/lab-2/containers/nextcloud.nix`; reusable helpers live in
 `modules/containers.nix`.
 
@@ -24,8 +24,8 @@ let
   containerLib = import ../../../modules/containers.nix { inherit lib; };
 in
 containerLib.mkBridgeContainer {
-  name = "hello";
-  localAddress = "192.168.1.211/24";
+  name = "example";
+  localAddress = "192.168.1.212/24";
   stateVersion = config.system.stateVersion;
 
   config = {
@@ -51,7 +51,7 @@ Import the file from `machines/lab-2/configuration.nix`:
 ```nix
 {
   imports = [
-    ./containers/hello.nix
+    ./containers/example.nix
   ];
 }
 ```
@@ -92,7 +92,7 @@ The important outer settings are:
 {
   privateNetwork = true;
   hostBridge = "br0";
-  localAddress = "192.168.1.211/24";
+  localAddress = "192.168.1.212/24";
 }
 ```
 
@@ -277,9 +277,9 @@ configuration beyond what `mkBridgeContainer` returns.
 8. Verify the container and its services:
 
    ```bash
-   sudo systemctl status container@hello.service
-   sudo nixos-container root-login hello
-   sudo nixos-container run hello -- systemctl --failed
+   sudo systemctl status container@example.service
+   sudo nixos-container root-login example
+   sudo nixos-container run example -- systemctl --failed
    ```
 
 ## Operations

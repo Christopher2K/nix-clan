@@ -2,7 +2,6 @@
   imports = [
     ./containers/doop.nix
     ./containers/executor.nix
-    ./containers/hello.nix
     ./containers/immich.nix
     ./containers/nextcloud.nix
     ./containers/omniroute.nix
