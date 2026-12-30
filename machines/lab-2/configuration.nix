@@ -3,6 +3,7 @@
     ./containers/hello.nix
     ./containers/immich.nix
     ./containers/nextcloud.nix
+    ./containers/smtp-relay.nix
     ./disko-data.nix
     ./incus.nix
     ./zfs.nix
