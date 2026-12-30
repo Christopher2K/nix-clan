@@ -1,0 +1,5 @@
+inputs:
+  clan-core:
+    url: https://git.clan.lol/clan/clan-core/archive/26.05.tar.gz
+  nixpkgs:
+    follows: clan-core/nixpkgs

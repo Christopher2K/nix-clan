@@ -11,7 +11,6 @@
     {
       self,
       clan-core,
-      nixpkgs,
       ...
     }@inputs:
     let
@@ -37,19 +36,5 @@
       inherit (clan.config) nixosConfigurations nixosModules clanInternals;
       clan = clan.config;
       diskoConfigurations."lab-2-data" = import ./machines/lab-2/disko-data.nix;
-      # Add the Clan cli tool to the dev shell.
-      # Use "nix develop" to enter the dev shell.
-      devShells =
-        nixpkgs.lib.genAttrs
-          [
-            "x86_64-linux"
-            "aarch64-linux"
-            "aarch64-darwin"
-          ]
-          (system: {
-            default = clan-core.inputs.nixpkgs.legacyPackages.${system}.mkShell {
-              packages = [ clan-core.packages.${system}.clan-cli ];
-            };
-          });
     };
 }

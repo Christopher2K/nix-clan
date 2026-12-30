@@ -5,12 +5,14 @@ Nix/Clan configuration for one stateful NixOS host, `lab-2`; this is not an appl
 ## Commands
 
 ```bash
-nix develop                         # shell with the Clan CLI; .envrc also uses the flake
+devenv shell                        # shell with the Clan CLI
 nix flake check path:. --no-build   # baseline validation after Nix changes
 nix build .#nixosConfigurations.lab-2.config.system.build.toplevel
 clan vars generate lab-2 --generator <generator> --flake path:.
 clan machines update lab-2 --flake path:. --target-host root@192.168.1.13
 ```
+
+For automatic shell activation, install the `devenv hook` in your shell and run `devenv allow` once in this checkout.
 
 Use `path:.` for validation and deployment so new, not-yet-tracked files are included in the flake source. The explicit target builds on `lab-2` and avoids depending on LAN DNS from the macOS admin machine. Deployment changes the live host; do not use it as a routine check.
 
