@@ -1,4 +1,5 @@
 let
+  keys = import ./modules/keys.nix;
   network = import ./modules/network.nix;
 in
 {
@@ -24,10 +25,7 @@ in
 
     sshd = {
       roles.server.tags.all = { };
-      roles.server.settings.authorizedKeys = {
-        "admin-machine-1" =
-          "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAII/oNZxZ3Gwb8oVNwd2UdGJeXlkqYut1K2ViHNY8omkq";
-      };
+      roles.server.settings.authorizedKeys = keys.admin;
     };
 
     user-root = {
