@@ -78,15 +78,6 @@ in
           options."com.sun:auto-snapshot" = "true";
         };
 
-        incus = {
-          type = "zfs_fs";
-          options = {
-            canmount = "off";
-            mountpoint = "none";
-            "com.sun:auto-snapshot" = "false";
-          };
-        };
-
         libvirt = {
           type = "zfs_fs";
           mountpoint = "/storage/libvirt";
