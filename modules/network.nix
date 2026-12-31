@@ -74,5 +74,12 @@ in
       machineHostName = "executor";
       hostName = "executor.coollab.dev";
     };
+
+    kavita = {
+      address = "192.168.1.108";
+      host = "lab-2";
+      machineHostName = "kavita";
+      hostName = "kavita.toyger-bass.ts.net";
+    };
   };
 }

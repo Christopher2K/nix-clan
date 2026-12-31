@@ -11,6 +11,7 @@ This repository is the nix configuration for my whole homelab / infra.
 - [Doop](docs/doop.md)
 - [Executor](docs/executor.md)
 - [Home Assistant](docs/homeassistant.md)
+- [Kavita](docs/kavita.md)
 - [Immich](docs/immich.md)
 - [Nextcloud](docs/nextcloud.md)
 - [OmniRoute](docs/omniroute.md)

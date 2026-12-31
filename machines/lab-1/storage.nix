@@ -1,6 +1,9 @@
 {
   boot = {
-    supportedFilesystems = [ "zfs" ];
+    supportedFilesystems = [
+      "nfs"
+      "zfs"
+    ];
     zfs = {
       extraPools = [ "storage" ];
       forceImportRoot = false;
@@ -12,6 +15,44 @@
   systemd.services.zfs-mount.enable = false;
 
   networking.hostId = "69127cd3";
+
+  # Kavita (on lab-2) reads its data and library from lab-1's books dataset.
+  users = {
+    groups.kavita.gid = 10006;
+    users.kavita = {
+      uid = 10006;
+      group = "kavita";
+      isSystemUser = true;
+      home = "/storage/books/kavita/data";
+      createHome = false;
+    };
+  };
+
+  systemd.tmpfiles.rules = [
+    # 0755 so systemd-nspawn (running as root, squashed to nobody over NFS)
+    # can traverse to the bind-mounted data/library directories.
+    "d /storage/books/kavita 0755 10006 10006 -"
+    "d /storage/books/kavita/data 0750 10006 10006 -"
+    # The kavita module's tmpfiles runs as root inside the container, which is
+    # squashed to nobody over NFS and cannot create this under a 0750 dir.
+    "d /storage/books/kavita/data/config 0750 10006 10006 -"
+    "d /storage/books/kavita/library 0750 10006 10006 -"
+  ];
+
+  services.nfs.server = {
+    enable = true;
+    exports = ''
+      /storage/books 192.168.1.51(rw,no_subtree_check)
+    '';
+  };
+
+  networking.firewall.interfaces.br0 = {
+    allowedTCPPorts = [
+      111
+      2049
+    ];
+    allowedUDPPorts = [ 111 ];
+  };
 
   services = {
     smartd = {

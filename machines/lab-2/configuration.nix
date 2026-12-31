@@ -23,6 +23,9 @@ in
     ./disko-data.nix
     ./samba.nix
     ./storage.nix
+
+    # Containers
+    ./containers/kavita.nix
   ];
 
   networking = {

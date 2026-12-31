@@ -52,6 +52,12 @@
             "com.sun:auto-snapshot:monthly" = "false";
           };
         };
+
+        containers = {
+          type = "zfs_fs";
+          mountpoint = "/storage/containers";
+          options."com.sun:auto-snapshot" = "true";
+        };
       };
     };
   };
