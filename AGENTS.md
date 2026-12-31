@@ -18,7 +18,7 @@ Use `path:.` for validation and deployment so new, not-yet-tracked files are inc
 
 ## Configuration map
 
-- `flake.nix` delegates NixOS configuration to `clan-core`; `clan.nix` owns Clan machine inventory, tags, users, and SSH access. `machines/lab-1/configuration.nix` imports every host service, container, VM, Disko data, and ZFS module. New container/VM files must be imported there.
+- `flake.nix` delegates NixOS configuration to `clan-core`; `clan.nix` owns Clan machine inventory, tags, users, and SSH access. Each machine's `configuration.nix` imports its host services and storage modules. On `lab-1`, new container/VM files must be imported there.
 - `modules/network.nix` is the authoritative inventory for addresses, hostnames, gateway, DNS, and VM MACs. Reference it instead of copying values into service modules. Keep allocated addresses stable; static services/VMs use `192.168.1.100`–`.199`. Evaluation asserts that host and service addresses are unique. See `docs/network.md` before allocating an address.
 - Native containers use `modules/containers.nix` (`mkBridgeContainer`). The outer definition owns networking, bind mounts, and lifecycle; its nested `config` owns users, firewall, and services. OmniRoute and Executor additionally run Podman inside their native containers, so distinguish these two container layers.
 - Container state normally lives in ordinary per-service directories on the shared `/storage/containers` dataset, not new per-service datasets. With `privateUsers = "no"`, numeric UIDs/GIDs are identical on host and in the container; coordinate fixed IDs on both sides. Opening a firewall port does not change a service's listen address.
@@ -28,7 +28,7 @@ Use `path:.` for validation and deployment so new, not-yet-tracked files are inc
 
 ## Stateful infrastructure hazards
 
-- Disko declarations do **not** provision disks or ZFS datasets during `nixos-rebuild` or `clan machines update`. Create/change live ZFS state before activating configuration that mounts it. Use only Disko `format,mount` for routine data changes, never `destroy,format,mount` on the populated pool. `machines/lab-1/disko.nix` is generated OS-disk configuration; changing it requires wiping/reinstalling. The data-only configuration is separately exposed as `diskoConfigurations."lab-1-data"`. See `docs/zfs.md`.
+- Disko declarations do **not** provision disks or ZFS datasets during `nixos-rebuild` or `clan machines update`. Create/change live ZFS state before activating configuration that mounts it. Use only Disko `format,mount` for routine data changes, never `destroy,format,mount` on a populated pool. Generated `machines/*/disko.nix` files are OS-disk configuration; changing them requires wiping/reinstalling. Data-only configurations are separately exposed as `diskoConfigurations."lab-1-data"` and `diskoConfigurations."lab-2-data"`. See `docs/zfs.md` and `docs/backups.md`.
 - NixVirt `domains`, `pools`, and `networks` lists are authoritative: omitted objects can be undefined. Domain-definition changes, including QEMU/OVMF store-path changes, can power off and recreate a running VM. QCOW2 disks, NVRAM, installed guests, and application data remain external state. See `docs/vms.md` before changing or removing libvirt objects.
 - Removing container/VM configuration does not remove persistent directories, secrets, datasets, or guest disks. NixOS rollback also does not undo application database migrations. Read the relevant service document before upgrades, restores, or deletion.
 

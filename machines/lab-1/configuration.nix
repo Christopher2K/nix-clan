@@ -16,10 +16,14 @@ in
   ];
 
   imports = [
+    # Shared modules
+    ../../modules/restic-credentials.nix
+
     # Configuration
+    ./backups.nix
     ./disko-data.nix
+    ./storage.nix
     ./virtualization.nix
-    ./zfs.nix
 
     # Containers
     ./containers/doop.nix

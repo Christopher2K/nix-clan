@@ -7,6 +7,10 @@
     };
   };
 
+  # Disko's mount units already mount these datasets; `zfs mount -a` races them at
+  # boot and can drop the host into emergency mode.
+  systemd.services.zfs-mount.enable = false;
+
   networking.hostId = "69127cd3";
 
   services = {

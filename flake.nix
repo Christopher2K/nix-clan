@@ -38,6 +38,9 @@
     {
       inherit (clan.config) nixosConfigurations nixosModules clanInternals;
       clan = clan.config;
-      diskoConfigurations."lab-1-data" = import ./machines/lab-1/disko-data.nix;
+      diskoConfigurations = {
+        "lab-1-data" = import ./machines/lab-1/disko-data.nix;
+        "lab-2-data" = import ./machines/lab-2/disko-data.nix;
+      };
     };
 }

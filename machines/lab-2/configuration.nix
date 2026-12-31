@@ -16,7 +16,13 @@ in
   ];
 
   imports = [
+    # Shared modules
+    ../../modules/restic-credentials.nix
 
+    # Configuration
+    ./disko-data.nix
+    ./samba.nix
+    ./storage.nix
   ];
 
   networking = {
