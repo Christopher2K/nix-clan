@@ -95,5 +95,26 @@ in
       machineHostName = "transmission";
       hostName = "transmission.toyger-bass.ts.net";
     };
+
+    prowlarr = {
+      address = "192.168.1.111";
+      host = "lab-1";
+      machineHostName = "prowlarr";
+      hostName = "prowlarr.toyger-bass.ts.net";
+    };
+
+    radarr = {
+      address = "192.168.1.112";
+      host = "lab-1";
+      machineHostName = "radarr";
+      hostName = "radarr.toyger-bass.ts.net";
+    };
+
+    sonarr = {
+      address = "192.168.1.113";
+      host = "lab-1";
+      machineHostName = "sonarr";
+      hostName = "sonarr.toyger-bass.ts.net";
+    };
   };
 }

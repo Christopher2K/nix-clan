@@ -32,7 +32,10 @@ in
     ./containers/immich.nix
     ./containers/nextcloud.nix
     ./containers/omniroute.nix
+    ./containers/prowlarr.nix
+    ./containers/radarr.nix
     ./containers/smtp-relay.nix
+    ./containers/sonarr.nix
     ./containers/transmission.nix
     ./containers/vaultwarden.nix
 

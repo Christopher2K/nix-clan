@@ -15,6 +15,7 @@ This repository is the nix configuration for my whole homelab / infra.
 - [Immich](docs/immich.md)
 - [Jellyfin](docs/jellyfin.md)
 - [Transmission](docs/transmission.md)
+- [Prowlarr, Radarr, and Sonarr](docs/arr.md)
 - [Nextcloud](docs/nextcloud.md)
 - [OmniRoute](docs/omniroute.md)
 - [SMTP relay](docs/smtp-relay.md)
