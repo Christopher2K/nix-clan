@@ -16,6 +16,12 @@ in
   ];
 
   imports = [
+    # Configuration
+    ./disko-data.nix
+    ./virtualization.nix
+    ./zfs.nix
+
+    # Containers
     ./containers/doop.nix
     ./containers/executor.nix
     ./containers/immich.nix
@@ -23,10 +29,9 @@ in
     ./containers/omniroute.nix
     ./containers/smtp-relay.nix
     ./containers/vaultwarden.nix
-    ./disko-data.nix
-    ./virtualization.nix
+
+    # VMs
     ./vm/haos.nix
-    ./zfs.nix
   ];
 
   networking = {
