@@ -33,6 +33,7 @@ in
     ./containers/nextcloud.nix
     ./containers/omniroute.nix
     ./containers/smtp-relay.nix
+    ./containers/transmission.nix
     ./containers/vaultwarden.nix
 
     # VMs

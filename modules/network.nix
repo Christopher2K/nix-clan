@@ -88,5 +88,12 @@ in
       machineHostName = "jellyfin";
       hostName = "jellyfin.toyger-bass.ts.net";
     };
+
+    transmission = {
+      address = "192.168.1.110";
+      host = "lab-1";
+      machineHostName = "transmission";
+      hostName = "transmission.toyger-bass.ts.net";
+    };
   };
 }

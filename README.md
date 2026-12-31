@@ -14,6 +14,7 @@ This repository is the nix configuration for my whole homelab / infra.
 - [Kavita](docs/kavita.md)
 - [Immich](docs/immich.md)
 - [Jellyfin](docs/jellyfin.md)
+- [Transmission](docs/transmission.md)
 - [Nextcloud](docs/nextcloud.md)
 - [OmniRoute](docs/omniroute.md)
 - [SMTP relay](docs/smtp-relay.md)
