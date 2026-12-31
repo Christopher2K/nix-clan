@@ -46,6 +46,15 @@ Storage paths:
 | `/storage/containers/transmission/tailscale` | `/var/lib/tailscale` | Tailscale node identity and Serve config |
 | Clan vars `transmission-rpc/rpcAuth` | `/run/secrets/transmission-rpc-auth` (ro) | Merged RPC password secret |
 
+Seeding stops by default at ratio `0.5` (`"ratio-limit-enabled" = true`,
+`"ratio-limit" = 0.5` in Nix settings; exposed over RPC as `seedRatioLimit` and
+`seedRatioLimited`), so each torrent pauses once it has uploaded half of
+what it downloaded. Individual torrents can override this in the Web UI (Torrent
+Properties -> Options -> Seed Ratio) for trackers with stricter minimum ratio or
+seed-time rules. Completed downloads are never auto-deleted (`removeCompletedDownloads`
+is also `false` in Sonarr/Radarr), and imports into `/media` hardlink instantly on
+completion, before seeding finishes.
+
 Downloads default to `/media` (`download-dir`), and partial downloads go to
 `/media/.incomplete` (`incomplete-dir-enabled = true`, on the same ZFS dataset
 so completed moves stay on one filesystem). Choose a specific subfolder such as

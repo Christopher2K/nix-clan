@@ -98,6 +98,12 @@ lib.mkMerge [
           incomplete-dir-enabled = true;
           incomplete-dir = "/media/.incomplete";
           umask = "002";
+          # Stop seeding once uploaded reaches 0.5x downloaded (can still be
+          # overridden per torrent in the web UI). Transmission 4.1 persists
+          # these settings.json keys as ratio-limit / ratio-limit-enabled
+          # (RPC calls them seedRatioLimit / seedRatioLimited).
+          "ratio-limit-enabled" = true;
+          "ratio-limit" = 0.5;
           peer-port = peerPort;
           rpc-bind-address = "0.0.0.0";
           rpc-port = webPort;
@@ -138,8 +144,16 @@ lib.mkMerge [
           Type = "oneshot";
           RemainAfterExit = true;
           ExecStart = pkgs.writeShellScript "tailscale-serve-transmission" ''
-            exec ${pkgs.tailscale}/bin/tailscale serve \
-              --bg --yes --https=443 http://127.0.0.1:9091
+            for _ in $(${pkgs.coreutils}/bin/seq 1 60); do
+              if ${pkgs.tailscale}/bin/tailscale status --json 2>/dev/null \
+                | ${pkgs.jq}/bin/jq -e '.BackendState == "Running"' >/dev/null; then
+                exec ${pkgs.tailscale}/bin/tailscale serve \
+                  --bg --yes --https=443 http://127.0.0.1:9091
+              fi
+              ${pkgs.coreutils}/bin/sleep 2
+            done
+            echo "tailscaled did not reach Running state within 120s" >&2
+            exit 1
           '';
         };
       };
