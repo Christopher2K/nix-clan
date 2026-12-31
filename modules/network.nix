@@ -81,5 +81,12 @@ in
       machineHostName = "kavita";
       hostName = "kavita.toyger-bass.ts.net";
     };
+
+    jellyfin = {
+      address = "192.168.1.109";
+      host = "lab-2";
+      machineHostName = "jellyfin";
+      hostName = "jellyfin.toyger-bass.ts.net";
+    };
   };
 }

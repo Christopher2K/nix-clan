@@ -25,6 +25,7 @@ in
     ./storage.nix
 
     # Containers
+    ./containers/jellyfin.nix
     ./containers/kavita.nix
   ];
 
