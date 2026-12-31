@@ -22,6 +22,7 @@ in
     # Configuration
     ./backups.nix
     ./disko-data.nix
+    ./samba.nix
     ./storage.nix
     ./virtualization.nix
 

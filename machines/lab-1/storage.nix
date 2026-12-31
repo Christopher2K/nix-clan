@@ -36,7 +36,8 @@
     # The kavita module's tmpfiles runs as root inside the container, which is
     # squashed to nobody over NFS and cannot create this under a 0750 dir.
     "d /storage/books/kavita/data/config 0750 10006 10006 -"
-    "d /storage/books/kavita/library 0750 10006 10006 -"
+    # 2770: setgid so new folders inherit the kavita group, shared over SMB.
+    "d /storage/books/kavita/library 2770 10006 10006 -"
   ];
 
   services.nfs.server = {

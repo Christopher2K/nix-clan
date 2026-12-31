@@ -41,6 +41,28 @@ identity:
 If `lab-1` is down, Kavita's data is unavailable too. The `storage/books`
 dataset is auto-snapshotted and included in the nightly `lab-1` Restic backup.
 
+## SMB access
+
+The Kavita library is also shared over SMB on `lab-1`, so files can be dropped
+in over the network without SSH:
+
+```text
+\\192.168.1.50\books
+```
+
+Use the `christopher` account and retrieve its dedicated SMB password with:
+
+```bash
+clan vars generate lab-1 --generator samba-christopher --flake path:.
+clan vars get lab-1 samba-christopher/password --flake path:.
+```
+
+Samba accepts LAN connections on TCP 445 only (firewall opened on `br0`),
+with no guest access and NetBIOS disabled, matching the `lab-2` share. Files
+are created with group `kavita` and mode `0660`, folders `0770`, so the
+Kavita service user can read them. Only the library folder is shared; the
+Kavita state in `/storage/books/kavita/data` is not.
+
 ## Generate the token key
 
 Kavita requires a secret `TokenKey` of at least 512 bits. Generate it before
