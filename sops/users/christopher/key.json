@@ -1,5 +1,9 @@
 [
   {
+    "publickey": "age19lc6n2m3m4sftdtj09n6ag7kz6vhexfzzw3jc0pwh7ykur3crpvs6ywd66",
+    "type": "age"
+  },
+  {
     "publickey": "age1sjf06730xgupm2esmhzm6ez0q35c3gz0853aglqze5purlkuxaps8p8qmv",
     "type": "age"
   },
