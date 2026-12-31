@@ -28,10 +28,11 @@ ZFS dataset) over NFS to `192.168.1.51` only, read-only:
 `lab-2` mounts it at `/storage/media` (`ro,async,noatime`), and the container
 bind-mounts it read-only at `/media`. `container@jellyfin` has `after` and
 `requires` on `storage-media.mount`, so Jellyfin never starts against an empty
-mount point. `/storage/media` is `2755` (`root:jellyfin`, setgid) on `lab-1` so root-squashed NFS
-processes can traverse the export root and new folders inherit group `jellyfin`
-(`10007`); media files inside still need to be readable by group `jellyfin` or
-world-readable.
+mount point. `/storage/media` is `2775` (`root:jellyfin`, setgid) on `lab-1`: group `jellyfin`
+has write access for SMB (`force group = jellyfin`), while others keep `r-x` so
+root-squashed NFS processes on `lab-2` can traverse the export root. New folders
+inherit group `jellyfin` (`10007`); existing media placed outside SMB still needs
+to be readable by group `jellyfin` or world-readable.
 
 ## SMB access
 

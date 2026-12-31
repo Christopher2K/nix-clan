@@ -73,9 +73,9 @@ in
   systemd = {
     tmpfiles.rules = [
       "d /storage/books/kavita/library 2770 kavita kavita -"
-      # 2755 lets root-squashed NFS clients on lab-2 traverse the export root;
-      # SMB writes get jellyfin:jellyfin via force group and mode masks.
-      "d /storage/media 2755 root jellyfin -"
+      # 2775 gives group jellyfin write (SMB force group) while letting
+      # root-squashed NFS clients on lab-2 traverse the export root.
+      "d /storage/media 2775 root jellyfin -"
     ];
 
     services = {
