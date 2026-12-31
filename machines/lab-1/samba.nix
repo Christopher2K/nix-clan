@@ -9,9 +9,15 @@ let
 in
 {
   users = {
-    # The Kavita library lives under the kavita group (10006) so files dropped
-    # over SMB are readable by the Kavita service user.
-    groups.kavita.members = [ "christopher" ];
+    # Libraries live under the service group (kavita 10006, jellyfin 10007) so
+    # files dropped over SMB stay readable by the service user over NFS.
+    groups = {
+      kavita.members = [ "christopher" ];
+      jellyfin = {
+        gid = 10007;
+        members = [ "christopher" ];
+      };
+    };
   };
 
   services.samba = {
@@ -45,6 +51,20 @@ in
         "force create mode" = "0660";
         "force directory mode" = "0770";
       };
+
+      media = {
+        path = "/storage/media";
+        comment = "Jellyfin media library";
+        browseable = "yes";
+        "read only" = "no";
+        "guest ok" = "no";
+        "valid users" = "christopher";
+        "force group" = "jellyfin";
+        "create mask" = "0660";
+        "directory mask" = "0770";
+        "force create mode" = "0660";
+        "force directory mode" = "0770";
+      };
     };
   };
 
@@ -53,10 +73,17 @@ in
   systemd = {
     tmpfiles.rules = [
       "d /storage/books/kavita/library 2770 kavita kavita -"
+      # 2755 lets root-squashed NFS clients on lab-2 traverse the export root;
+      # SMB writes get jellyfin:jellyfin via force group and mode masks.
+      "d /storage/media 2755 root jellyfin -"
     ];
 
     services = {
-      samba-smbd.unitConfig.RequiresMountsFor = lib.mkForce "/var/lib/samba /storage/books/kavita/library";
+      samba-smbd.unitConfig.RequiresMountsFor = lib.mkForce [
+        "/var/lib/samba"
+        "/storage/books/kavita/library"
+        "/storage/media"
+      ];
 
       samba-christopher-password = {
         description = "Set Christopher's Samba password from Clan vars";

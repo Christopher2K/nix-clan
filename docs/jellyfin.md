@@ -28,9 +28,23 @@ ZFS dataset) over NFS to `192.168.1.51` only, read-only:
 `lab-2` mounts it at `/storage/media` (`ro,async,noatime`), and the container
 bind-mounts it read-only at `/media`. `container@jellyfin` has `after` and
 `requires` on `storage-media.mount`, so Jellyfin never starts against an empty
-mount point. `/storage/media` is `0755` on `lab-1` so root-squashed container
-processes can traverse into it; media files inside still need to be readable by
-UID `10007` (or world-readable).
+mount point. `/storage/media` is `2755` (`root:jellyfin`, setgid) on `lab-1` so root-squashed NFS
+processes can traverse the export root and new folders inherit group `jellyfin`
+(`10007`); media files inside still need to be readable by group `jellyfin` or
+world-readable.
+
+## SMB access
+
+The media library is also shared read/write over SMB on `lab-1` for Christopher:
+
+```text
+\\192.168.1.50\media
+```
+
+It uses the same password as the `books` share (`samba-christopher` vars). Files
+and directories created over SMB get group `jellyfin` (`force group = jellyfin`,
+`0660` files / `0770` directories), so Jellyfin on `lab-2` can read them over
+NFS. Port `445` is open on `br0` only (LAN).
 
 | Path | Location | Purpose |
 | --- | --- | --- |

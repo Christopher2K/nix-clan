@@ -38,9 +38,6 @@
     "d /storage/books/kavita/data/config 0750 10006 10006 -"
     # 2770: setgid so new folders inherit the kavita group, shared over SMB.
     "d /storage/books/kavita/library 2770 10006 10006 -"
-    # Jellyfin on lab-2 reads the media library over NFS; keep 0755 so
-    # systemd-nspawn's root-squashed processes can traverse into it.
-    "d /storage/media 0755 root root -"
   ];
 
   services.nfs.server = {
