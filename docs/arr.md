@@ -67,6 +67,37 @@ them:
   Indexers added in Prowlarr are synced into Sonarr and Radarr automatically;
   tracker accounts/credentials (for private indexers) are added by the user in
   Prowlarr's web UI.
+- Automatic Jellyfin refresh: both Sonarr and Radarr have a `Jellyfin`
+  (`MediaBrowser` implementation) notification pointing at
+  `http://192.168.1.109:8096` with `updateLibrary = true` and `notify = false`,
+  triggered on download/import, upgrade and rename. Authentication uses the
+  Jellyfin API key `arr-auto-refresh` (created in Jellyfin UI). Container paths
+  under `/media` are identical on both sides, so no path mapping is needed.
+  When calling Jellyfin's REST API by hand, pass the key as `X-Emby-Token`
+  (Jellyfin 10.11 rejects the `X-Api-Key` header), e.g.
+  `curl -X POST -H "X-Emby-Token: $KEY" http://192.168.1.109:8096/Library/Refresh`.
+- `allowedHosts` on Prowlarr, Sonarr and Radarr explicitly includes each app's
+  `.lan` name, tailnet name, container IP, `localhost` and `127.0.0.1` (Prowlarr
+  2.7 auto-populates `allowedHosts` and then rejects raw-IP `Host` headers until
+  restarted). `allowedHosts` changes require restarting the service.
+
+## FlareSolverr on `lab-1`
+
+FlareSolverr runs in the stateless native NixOS container `flaresolverr` at
+`192.168.1.114/24` (`flaresolverr.lan`, port `8191`), using `services.flaresolverr`
+from NixOS. It is a backend-only proxy (no persistent state bind mounts and no
+Tailscale login needed). Container `eth0` allows TCP `8191`.
+
+Prowlarr has an `IndexerProxy` named `FlareSolverr` pointing at
+`http://192.168.1.114:8191/` (`requestTimeout = 120` seconds) tagged with
+`flaresolverr`. Only indexers tagged `flaresolverr` in Prowlarr are routed through
+it — tag Cloudflare-protected indexers with `flaresolverr` in Prowlarr's indexer
+settings. Test reachability directly with:
+
+```bash
+curl -s http://192.168.1.114:8191/v1 -H 'Content-Type: application/json' \
+  -d '{"cmd":"request.get","url":"https://nowsecure.nl","maxTimeout":60000}'
+```
 
 ## Deployment and Tailscale first run
 

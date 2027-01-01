@@ -10,6 +10,8 @@ let
   network = import ../../../modules/network.nix;
   service = network.services.kavita;
   localAddress = service.address;
+  # Pinned ahead of the clan nixpkgs (nixos-26.05) 0.9.0.2; see docs/kavita.md.
+  kavitaPackage = pkgs.callPackage ../../../packages/kavita/package.nix { };
   kavitaUid = 10006;
   kavitaGid = 10006;
 in
@@ -67,6 +69,7 @@ lib.mkMerge [
 
       services.kavita = {
         enable = true;
+        package = kavitaPackage;
         dataDir = "/var/lib/kavita";
         tokenKeyFile = "/run/secrets/kavita-tokenKey";
         settings = {

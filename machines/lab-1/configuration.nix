@@ -29,6 +29,7 @@ in
     # Containers
     ./containers/doop.nix
     ./containers/executor.nix
+    ./containers/flaresolverr.nix
     ./containers/immich.nix
     ./containers/nextcloud.nix
     ./containers/omniroute.nix

@@ -116,5 +116,12 @@ in
       machineHostName = "sonarr";
       hostName = "sonarr.toyger-bass.ts.net";
     };
+
+    flaresolverr = {
+      address = "192.168.1.114";
+      host = "lab-1";
+      machineHostName = "flaresolverr";
+      hostName = "flaresolverr.lan";
+    };
   };
 }

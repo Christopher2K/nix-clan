@@ -1,8 +1,13 @@
 # Kavita on `lab-2`
 
-Kavita 0.9.0.2 runs in the native NixOS container named `kavita` at
+Kavita 0.9.2 runs in the native NixOS container named `kavita` at
 `192.168.1.108/24` on `lab-2`. It is LAN-only and tailnet-only: no public
 hostname and no Cloudflare Tunnel.
+
+0.9.2 includes the CVE-2026-47202 fix (pre-auth account takeover, fixed in
+0.9.0.2). It is pinned in `packages/kavita/` ahead of the clan nixpkgs
+(nixos-26.05, which ships 0.9.0.2), and passed as `services.kavita.package`.
+Non-OIDC users are logged out once on first start after the upgrade.
 
 ## Access
 
