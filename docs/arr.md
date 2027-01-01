@@ -88,6 +88,14 @@ FlareSolverr runs in the stateless native NixOS container `flaresolverr` at
 from NixOS. It is a backend-only proxy (no persistent state bind mounts and no
 Tailscale login needed). Container `eth0` allows TCP `8191`.
 
+FlareSolverr uses a local override package (`packages/flaresolverr/package.nix`)
+because the upstream 3.5.2 package never solved Cloudflare challenges on this
+host: headless Chromium forced `--use-gl=disabled` in the GPU process, so
+WebGL never activated. The override runs Chromium head-full under a dedicated
+Xvfb service (`:99`, bound `/dev/dri` for the host iGPU) with
+`--enable-gpu --use-gl=egl --use-angle=vulkan --ozone-platform=x11`, which
+solves `https://1337x.to/cat/Movies/1/` in ~35s.
+
 Prowlarr has an `IndexerProxy` named `FlareSolverr` pointing at
 `http://192.168.1.114:8191/` (`requestTimeout = 120` seconds) tagged with
 `flaresolverr`. Only indexers tagged `flaresolverr` in Prowlarr are routed through
