@@ -1,5 +1,6 @@
 {
   config,
+  inputs,
   lib,
   pkgs,
   ...
@@ -9,6 +10,9 @@ let
   containerLib = import ../../../modules/containers.nix { inherit lib; };
   network = import ../../../modules/network.nix;
   service = network.services.prowlarr;
+  # The clan-core 26.05 nixpkgs still ships Prowlarr 2.7.0.5723; pin the
+  # package (only) from nixpkgs-immich, which already has 3.2.1.5871.
+  prowlarrPkgs = inputs.nixpkgs-immich.legacyPackages.${pkgs.stdenv.hostPlatform.system};
   localAddress = service.address;
   webPort = 9696;
   prowlarrUid = 10011;
@@ -74,6 +78,7 @@ containerLib.mkBridgeContainer {
 
     services.prowlarr = {
       enable = true;
+      package = prowlarrPkgs.prowlarr;
       openFirewall = false;
       settings = {
         server = {
