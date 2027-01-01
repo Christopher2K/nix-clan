@@ -141,8 +141,9 @@ lib.mkMerge [
         ];
         wantedBy = [ "multi-user.target" ];
         serviceConfig = {
-          Type = "oneshot";
-          RemainAfterExit = true;
+          Type = "simple";
+          Restart = "on-failure";
+          RestartSec = "10s";
           ExecStart = pkgs.writeShellScript "tailscale-serve-transmission" ''
             for _ in $(${pkgs.coreutils}/bin/seq 1 60); do
               if ${pkgs.tailscale}/bin/tailscale status --json 2>/dev/null \

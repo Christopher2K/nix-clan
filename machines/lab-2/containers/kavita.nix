@@ -90,11 +90,20 @@ lib.mkMerge [
         ];
         wantedBy = [ "multi-user.target" ];
         serviceConfig = {
-          Type = "oneshot";
-          RemainAfterExit = true;
+          Type = "simple";
+          Restart = "on-failure";
+          RestartSec = "10s";
           ExecStart = pkgs.writeShellScript "tailscale-serve-kavita" ''
-            exec ${pkgs.tailscale}/bin/tailscale serve \
-              --bg --yes --https=443 http://127.0.0.1:5000
+            for _ in $(${pkgs.coreutils}/bin/seq 1 60); do
+              if ${pkgs.tailscale}/bin/tailscale status --json 2>/dev/null \
+                | ${pkgs.jq}/bin/jq -e '.BackendState == "Running"' >/dev/null; then
+                exec ${pkgs.tailscale}/bin/tailscale serve \
+                  --bg --yes --https=443 http://127.0.0.1:5000
+              fi
+              ${pkgs.coreutils}/bin/sleep 2
+            done
+            echo "tailscaled did not reach Running state within 120s" >&2
+            exit 1
           '';
         };
       };

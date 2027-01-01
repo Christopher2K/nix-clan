@@ -27,6 +27,7 @@ in
     ./virtualization.nix
 
     # Containers
+    ./containers/bazarr.nix
     ./containers/doop.nix
     ./containers/executor.nix
     ./containers/flaresolverr.nix
@@ -35,6 +36,8 @@ in
     ./containers/omniroute.nix
     ./containers/prowlarr.nix
     ./containers/radarr.nix
+    ./containers/readarr.nix
+    ./containers/seerr.nix
     ./containers/smtp-relay.nix
     ./containers/sonarr.nix
     ./containers/transmission.nix

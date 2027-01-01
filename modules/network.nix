@@ -123,5 +123,26 @@ in
       machineHostName = "flaresolverr";
       hostName = "flaresolverr.lan";
     };
+
+    bazarr = {
+      address = "192.168.1.115";
+      host = "lab-1";
+      machineHostName = "bazarr";
+      hostName = "bazarr.toyger-bass.ts.net";
+    };
+
+    readarr = {
+      address = "192.168.1.116";
+      host = "lab-1";
+      machineHostName = "readarr";
+      hostName = "readarr.toyger-bass.ts.net";
+    };
+
+    seerr = {
+      address = "192.168.1.117";
+      host = "lab-1";
+      machineHostName = "seerr";
+      hostName = "seerr.toyger-bass.ts.net";
+    };
   };
 }

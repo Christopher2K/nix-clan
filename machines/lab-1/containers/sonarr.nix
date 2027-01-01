@@ -1,5 +1,6 @@
 {
   config,
+  inputs,
   lib,
   pkgs,
   ...
@@ -9,6 +10,9 @@ let
   containerLib = import ../../../modules/containers.nix { inherit lib; };
   network = import ../../../modules/network.nix;
   service = network.services.sonarr;
+  # The clan-core 26.05 nixpkgs still ships Sonarr 4.0.20.3014; pin the
+  # package (only) from nixpkgs-immich, which already has 5.0.0.2997.
+  sonarrPkgs = inputs.nixpkgs-immich.legacyPackages.${pkgs.stdenv.hostPlatform.system};
   localAddress = service.address;
   webPort = 8989;
   # Match existing /media/shows and /media/anime ownership (christopher:jellyfin).
@@ -71,6 +75,7 @@ containerLib.mkBridgeContainer {
 
     services.sonarr = {
       enable = true;
+      package = sonarrPkgs.sonarr;
       openFirewall = false;
       user = "sonarr";
       group = "jellyfin";
@@ -99,8 +104,9 @@ containerLib.mkBridgeContainer {
       ];
       wantedBy = [ "multi-user.target" ];
       serviceConfig = {
-        Type = "oneshot";
-        RemainAfterExit = true;
+        Type = "simple";
+        Restart = "on-failure";
+        RestartSec = "10s";
         ExecStart = pkgs.writeShellScript "tailscale-serve-sonarr" ''
           for _ in $(${pkgs.coreutils}/bin/seq 1 60); do
             if ${pkgs.tailscale}/bin/tailscale status --json 2>/dev/null \

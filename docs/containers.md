@@ -232,6 +232,74 @@ service users.
 A secret path evaluating to `/no-such-path` means the corresponding vars have
 not been generated yet.
 
+## Tailscale Serve
+
+Containers with tailnet-only web access run `tailscaled` in userspace networking
+mode and persist its node identity and Serve configuration on a host bind mount:
+
+```nix
+{
+  bindMounts."/var/lib/tailscale" = {
+    hostPath = "/storage/containers/example/tailscale";
+    isReadOnly = false;
+  };
+
+  config.services.tailscale = {
+    enable = true;
+    interfaceName = "userspace-networking";
+    disableTaildrop = true;
+  };
+}
+```
+
+Use this non-blocking Serve unit for every container. Replace the service name,
+unit dependency, and backend port as needed:
+
+```nix
+systemd.services.tailscale-serve-example = {
+  description = "Tailscale Serve for Example";
+  after = [
+    "tailscaled.service"
+    "example.service"
+  ];
+  wants = [
+    "tailscaled.service"
+    "example.service"
+  ];
+  wantedBy = [ "multi-user.target" ];
+  serviceConfig = {
+    Type = "simple";
+    Restart = "on-failure";
+    RestartSec = "10s";
+    ExecStart = pkgs.writeShellScript "tailscale-serve-example" ''
+      for _ in $(${pkgs.coreutils}/bin/seq 1 60); do
+        if ${pkgs.tailscale}/bin/tailscale status --json 2>/dev/null \
+          | ${pkgs.jq}/bin/jq -e '.BackendState == "Running"' >/dev/null; then
+          exec ${pkgs.tailscale}/bin/tailscale serve \
+            --bg --yes --https=443 http://127.0.0.1:8080
+        fi
+        ${pkgs.coreutils}/bin/sleep 2
+      done
+      echo "tailscaled did not reach Running state within 120s" >&2
+      exit 1
+    '';
+  };
+};
+```
+
+The loop tolerates initial Tailscale authentication or connectivity delays
+without leaving a long-running `oneshot` job blocking container startup. Do not
+set `RemainAfterExit`: `tailscale serve --bg` saves the proxy configuration in
+`tailscaled` and exits, so an `inactive (dead)` Serve unit after a successful run
+is expected. A failed attempt exits non-zero and systemd retries it after ten
+seconds.
+
+A new or reset Tailscale state directory requires one interactive login. From
+the host, run `sudo nixos-container run example -- tailscale up --hostname=example`,
+open the authentication URL, then start `tailscale-serve-example.service` inside
+the container. Verify the proxy with `tailscale serve status` and an HTTPS request
+to the tailnet hostname.
+
 ## Cloudflare Tunnel
 
 The Nextcloud container demonstrates a dashboard-managed tunnel:

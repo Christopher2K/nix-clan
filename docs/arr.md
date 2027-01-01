@@ -4,6 +4,24 @@ Indexer manager (Prowlarr) and library automation (Radarr for movies, Sonarr for
 TV and anime) run as three sibling native NixOS containers on `lab-1` and pair
 with the Transmission container (`192.168.1.110:9091`).
 
+Versions: Prowlarr 3.2.1.5871, Radarr 7.0.3.10918, Sonarr 5.0.0.2997,
+Bazarr 1.6.3, Readarr 0.4.18.2805, Seerr 3.5.2. All six are pinned (package
+only) from `nixpkgs-immich` (nixos-unstable), since the clan-core 26.05
+nixpkgs ships older versions.
+
+Bazarr (`192.168.1.115:6767`, `https://bazarr.toyger-bass.ts.net`) manages
+subtitles for Radarr and Sonarr; it reads/writes `/media` and must be linked
+to both apps in its web UI (api key + library sync). Readarr
+(`192.168.1.116:8787`, `https://readarr.toyger-bass.ts.net`) manages ebooks;
+use root folder `/media/books` and add a Transmission download client like
+Radarr/Sonarr. Both run as UID 1000, group `jellyfin` (10007), same as
+Radarr/Sonarr.
+
+Seerr (`192.168.1.117:5055`, `https://seerr.toyger-bass.ts.net`) is the
+request/discovery front end (successor to Overseerr/Jellyseerr). Add Jellyfin,
+Radarr, and Sonarr servers in its setup wizard, then approve requests there;
+it also has a mobile app (seerr-team/mobile-app) and a PWA.
+
 ## Access
 
 | App | Container IP | LAN URL | Tailnet HTTPS URL | Default TCP port |

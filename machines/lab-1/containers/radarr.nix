@@ -1,5 +1,6 @@
 {
   config,
+  inputs,
   lib,
   pkgs,
   ...
@@ -9,6 +10,9 @@ let
   containerLib = import ../../../modules/containers.nix { inherit lib; };
   network = import ../../../modules/network.nix;
   service = network.services.radarr;
+  # The clan-core 26.05 nixpkgs still ships Radarr 6.4.4.10685; pin the
+  # package (only) from nixpkgs-immich, which already has 7.0.3.10918.
+  radarrPkgs = inputs.nixpkgs-immich.legacyPackages.${pkgs.stdenv.hostPlatform.system};
   localAddress = service.address;
   webPort = 7878;
   # Match existing /media/films ownership (christopher:jellyfin).
@@ -71,6 +75,7 @@ containerLib.mkBridgeContainer {
 
     services.radarr = {
       enable = true;
+      package = radarrPkgs.radarr;
       openFirewall = false;
       user = "radarr";
       group = "jellyfin";
@@ -104,8 +109,9 @@ containerLib.mkBridgeContainer {
       ];
       wantedBy = [ "multi-user.target" ];
       serviceConfig = {
-        Type = "oneshot";
-        RemainAfterExit = true;
+        Type = "simple";
+        Restart = "on-failure";
+        RestartSec = "10s";
         ExecStart = pkgs.writeShellScript "tailscale-serve-radarr" ''
           for _ in $(${pkgs.coreutils}/bin/seq 1 60); do
             if ${pkgs.tailscale}/bin/tailscale status --json 2>/dev/null \
