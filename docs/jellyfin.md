@@ -11,6 +11,7 @@ Cloudflare Tunnel.
 | --- | --- | --- |
 | LAN | `http://jellyfin.lan:8096` (`http://192.168.1.109:8096`) | `jellyfin.lan` is a static dnsmasq host record on OPNsense (`host=jellyfin`, `domain=lan`, `ip=192.168.1.109`), resolved through AdGuard and dnsmasq |
 | Tailnet | `https://jellyfin.toyger-bass.ts.net` | Tailscale Serve on port 443 with HTTPS, origin `http://127.0.0.1:8096` |
+| Tailnet | `https://jellyfin.coollab.dev` | `coollab-https` on `lab-1` proxies to `http://192.168.1.109:8096`; split DNS points to the proxy's Tailscale address |
 | Public internet | — | Tailscale Funnel is not enabled |
 
 LAN discovery uses UDP `7359` on the container `eth0` only. DLNA (`1900`/`8920`)

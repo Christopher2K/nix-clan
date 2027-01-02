@@ -28,6 +28,7 @@ in
 
     # Containers
     ./containers/bazarr.nix
+    ./containers/coollab-https.nix
     ./containers/doop.nix
     ./containers/executor.nix
     ./containers/flaresolverr.nix

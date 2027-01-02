@@ -10,7 +10,7 @@ provider, and Sonarr/Radarr import them from `/media`.
 
 | Where | Address | Notes |
 | --- | --- | --- |
-| LAN | `http://sabnzbd.lan:8080` (`http://192.168.1.118:8080`) | Add a static dnsmasq host record on OPNsense (`host=sabnzbd`, `domain=lan`, `ip=192.168.1.118`) |
+| LAN | `http://sabnzbd.lan:8080` (`http://192.168.1.118:8080`) | Static dnsmasq host record on OPNsense (`host=sabnzbd`, `domain=lan`, `ip=192.168.1.118`), resolved through AdGuard and dnsmasq |
 | Tailnet | `https://sabnzbd.toyger-bass.ts.net` | Tailscale Serve on port `443` with HTTPS, origin `http://127.0.0.1:8080` |
 | Public internet | — | Tailscale Funnel and router port forwarding are not enabled |
 

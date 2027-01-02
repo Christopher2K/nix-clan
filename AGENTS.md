@@ -26,6 +26,10 @@ Use `path:.` for validation and deployment so new, not-yet-tracked files are inc
 - Immich deliberately uses both packages and its NixOS module from `inputs.nixpkgs-immich`; the rest of the host follows Clan's nixpkgs. Preserve that split when updating Immich.
 - When changing a pinned service/package version, update its corresponding `docs/<service>.md` version and follow its upgrade procedure. Doop also has separate source and Bun dependency hashes; see `docs/doop.md`.
 
+## Service naming
+
+- Every service must have a `<service>.coollab.dev` hostname, using `coollab-https` for tailnet-only access or Cloudflare Tunnel for public access. Configure the corresponding DNS records and verify HTTPS when adding or changing a service.
+
 ## Stateful infrastructure hazards
 
 - Disko declarations do **not** provision disks or ZFS datasets during `nixos-rebuild` or `clan machines update`. Create/change live ZFS state before activating configuration that mounts it. Use only Disko `format,mount` for routine data changes, never `destroy,format,mount` on a populated pool. Generated `machines/*/disko.nix` files are OS-disk configuration; changing them requires wiping/reinstalling. Data-only configurations are separately exposed as `diskoConfigurations."lab-1-data"` and `diskoConfigurations."lab-2-data"`. See `docs/zfs.md` and `docs/backups.md`.

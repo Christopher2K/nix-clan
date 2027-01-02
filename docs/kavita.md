@@ -13,7 +13,7 @@ Non-OIDC users are logged out once on first start after the upgrade.
 
 | Where | Address | Notes |
 | --- | --- | --- |
-| LAN | `http://192.168.1.108:5000` | Firewall opened on `br0` (container `eth0`) only |
+| LAN | `http://kavita.lan:5000` (`http://192.168.1.108:5000`) | Static dnsmasq host record on OPNsense (`host=kavita`, `domain=lan`, `ip=192.168.1.108`); firewall opened on `br0` (container `eth0`) only |
 | Tailnet | `https://kavita.toyger-bass.ts.net` | Tailscale Serve on port 443, origin `http://127.0.0.1:5000` only |
 | Public internet | — | Tailscale Funnel is not enabled |
 

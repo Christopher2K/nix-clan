@@ -151,5 +151,12 @@ in
       machineHostName = "sabnzbd";
       hostName = "sabnzbd.toyger-bass.ts.net";
     };
+
+    coollab-https = {
+      address = "192.168.1.119";
+      host = "lab-1";
+      machineHostName = "coollab-https";
+      hostName = "coollab-https.toyger-bass.ts.net";
+    };
   };
 }

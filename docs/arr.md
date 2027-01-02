@@ -29,8 +29,11 @@ it also has a mobile app (seerr-team/mobile-app) and a PWA.
 | Prowlarr | `192.168.1.111` | `http://prowlarr.lan:9696` | `https://prowlarr.toyger-bass.ts.net` | `9696` |
 | Radarr | `192.168.1.112` | `http://radarr.lan:7878` | `https://radarr.toyger-bass.ts.net` | `7878` |
 | Sonarr | `192.168.1.113` | `http://sonarr.lan:8989` | `https://sonarr.toyger-bass.ts.net` | `8989` |
+| Bazarr | `192.168.1.115` | `http://bazarr.lan:6767` | `https://bazarr.toyger-bass.ts.net` | `6767` |
+| Readarr | `192.168.1.116` | `http://readarr.lan:8787` | `https://readarr.toyger-bass.ts.net` | `8787` |
+| Seerr | `192.168.1.117` | `http://seerr.lan:5055` | `https://seerr.toyger-bass.ts.net` | `5055` |
 
-All three `.lan` names are static dnsmasq host records on OPNsense (`domain=lan`)
+All six `.lan` names are static dnsmasq host records on OPNsense (`domain=lan`)
 and resolve through AdGuard. Tailscale Funnel and router port forwarding are not
 enabled.
 
