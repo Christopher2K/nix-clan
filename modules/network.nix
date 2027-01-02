@@ -144,5 +144,12 @@ in
       machineHostName = "seerr";
       hostName = "seerr.toyger-bass.ts.net";
     };
+
+    sabnzbd = {
+      address = "192.168.1.118";
+      host = "lab-1";
+      machineHostName = "sabnzbd";
+      hostName = "sabnzbd.toyger-bass.ts.net";
+    };
   };
 }

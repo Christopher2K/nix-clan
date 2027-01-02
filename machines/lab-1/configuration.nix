@@ -36,6 +36,7 @@ in
     ./containers/omniroute.nix
     ./containers/prowlarr.nix
     ./containers/radarr.nix
+    ./containers/sabnzbd.nix
     ./containers/readarr.nix
     ./containers/seerr.nix
     ./containers/smtp-relay.nix
