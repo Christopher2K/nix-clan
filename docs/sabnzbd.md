@@ -27,6 +27,9 @@ servers, categories) persist across redeploys.
 
 Runs as UID `1000` (`christopher`), group `jellyfin` (`10007`), with
 `PrivateUsers` forced off and `UMask 0002`, matching Radarr/Sonarr/Bazarr.
+Completed downloads force `0775` directories and `0664` files (`permissions =
+"0775"`), because unpackers can ignore the service umask and leave imported
+movies unreadable by Jellyfin.
 
 ## First run
 

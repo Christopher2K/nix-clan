@@ -89,6 +89,8 @@ containerLib.mkBridgeContainer {
         host = "0.0.0.0";
         port = webPort;
         inet_exposure = 5;
+        # Unpackers can ignore UMask; force 0775 folders / 0664 files.
+        permissions = "0775";
         host_whitelist = "sabnzbd.toyger-bass.ts.net, sabnzbd.lan, 192.168.1.118, 100.122.173.47";
       };
     };
